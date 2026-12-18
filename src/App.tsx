@@ -57,11 +57,18 @@ export default function App() {
   const activeModule = getModuleById(activeLabId, activeModuleId);
   const activeLabProgress = progress.labs[activeLabId];
 
+  const navItemClass = (active: boolean) =>
+    `relative py-5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+      active
+        ? 'text-[#0F2942] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#0F2942]'
+        : 'text-[#4B5563] hover:text-[#111827]'
+    }`;
+
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
-      {/* Strict 3-Zone Single-Row Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6">
+    <div className="min-h-screen bg-white text-[#111827] flex flex-col">
+      {/* Strict 3-Zone Single-Row Editorial Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-xs">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 sm:px-8">
           {/* Zone 1: Brand Wordmark */}
           <button
             type="button"
@@ -69,41 +76,31 @@ export default function App() {
               setView('home');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="text-base font-extrabold tracking-tight text-[#1E3A5F] whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-display text-lg font-semibold tracking-tight text-[#0F2942] whitespace-nowrap shrink-0 cursor-pointer"
           >
             Lab Informatika
           </button>
 
-          {/* Zone 2: Primary Nav Links */}
-          <nav className="hidden md:flex items-center gap-6" aria-label="Navigasi utama">
+          {/* Zone 2: Clean Single-Line Nav Links */}
+          <nav className="hidden md:flex items-center gap-7" aria-label="Navigasi utama">
             <button
               type="button"
               onClick={() => setView('home')}
-              className={`text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                view === 'home' ? 'text-[#1E3A5F]' : 'text-[#475569] hover:text-[#0F172A]'
-              }`}
+              className={navItemClass(view === 'home')}
             >
               Beranda
             </button>
             <button
               type="button"
               onClick={() => openLabWorkspace('struktur-data')}
-              className={`text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                view === 'module' && activeLabId === 'struktur-data'
-                  ? 'text-[#1D4ED8]'
-                  : 'text-[#475569] hover:text-[#0F172A]'
-              }`}
+              className={navItemClass(view === 'module' && activeLabId === 'struktur-data')}
             >
               Struktur Data
             </button>
             <button
               type="button"
               onClick={() => openLabWorkspace('algoritma')}
-              className={`text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                view === 'module' && activeLabId === 'algoritma'
-                  ? 'text-[#1D4ED8]'
-                  : 'text-[#475569] hover:text-[#0F172A]'
-              }`}
+              className={navItemClass(view === 'module' && activeLabId === 'algoritma')}
             >
               Algoritma
             </button>
@@ -113,31 +110,29 @@ export default function App() {
                 setView('gradebook');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                view === 'gradebook' ? 'text-[#1E3A5F]' : 'text-[#475569] hover:text-[#0F172A]'
-              }`}
+              className={navItemClass(view === 'gradebook')}
             >
               Rekap Nilai
             </button>
           </nav>
 
-          {/* Zone 3: Single Primary CTA */}
+          {/* Zone 3: Single Primary Action */}
           <button
             type="button"
             onClick={() => openLabWorkspace(activeLabId)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1E3A5F] px-4 py-2 text-xs sm:text-sm font-semibold text-white whitespace-nowrap shrink-0 hover:bg-[#162C49] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#0F2942] px-4 py-2 text-xs sm:text-sm font-medium text-white whitespace-nowrap shrink-0 hover:bg-[#193B5C] transition-colors cursor-pointer"
           >
-            Lanjutkan Belajar
+            Lanjutkan
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
         {/* Mobile Compact Nav Row */}
-        <div className="flex md:hidden items-center justify-around border-t border-slate-100 px-2 py-2 text-xs font-semibold">
+        <div className="flex md:hidden items-center justify-around border-t border-[#F1F3F5] px-3 py-2.5 text-xs font-medium">
           <button
             type="button"
             onClick={() => setView('home')}
-            className={view === 'home' ? 'text-[#1E3A5F]' : 'text-[#475569]'}
+            className={view === 'home' ? 'text-[#0F2942] font-semibold' : 'text-[#4B5563]'}
           >
             Beranda
           </button>
@@ -146,8 +141,8 @@ export default function App() {
             onClick={() => openLabWorkspace('struktur-data')}
             className={
               view === 'module' && activeLabId === 'struktur-data'
-                ? 'text-[#1D4ED8]'
-                : 'text-[#475569]'
+                ? 'text-[#0F2942] font-semibold'
+                : 'text-[#4B5563]'
             }
           >
             Struktur Data
@@ -157,8 +152,8 @@ export default function App() {
             onClick={() => openLabWorkspace('algoritma')}
             className={
               view === 'module' && activeLabId === 'algoritma'
-                ? 'text-[#1D4ED8]'
-                : 'text-[#475569]'
+                ? 'text-[#0F2942] font-semibold'
+                : 'text-[#4B5563]'
             }
           >
             Algoritma
@@ -166,7 +161,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setView('gradebook')}
-            className={view === 'gradebook' ? 'text-[#1E3A5F]' : 'text-[#475569]'}
+            className={view === 'gradebook' ? 'text-[#0F2942] font-semibold' : 'text-[#4B5563]'}
           >
             Rekap Nilai
           </button>
@@ -174,7 +169,7 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8 sm:py-12">
         {view === 'home' && (
           <HomeView
             progress={progress}
@@ -228,11 +223,11 @@ export default function App() {
         )}
       </main>
 
-      {/* Clean Minimal Footer */}
-      <footer className="border-t border-[#E2E8F0] bg-white py-5">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-[#64748B] sm:flex-row sm:px-6">
+      {/* Quiet Editorial Footer */}
+      <footer className="border-t border-[#E5E7EB] bg-white py-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-5 text-xs text-[#6B7280] sm:flex-row sm:items-center sm:px-8">
           <span>Lab Informatika · Praktikum Struktur Data &amp; Algoritma Pemrograman</span>
-          <span>Progres belajar, kode latihan, dan nilai kuis tersimpan otomatis di browser.</span>
+          <span>Catatan progres dan latihan tersimpan lokal di peramban ini.</span>
         </div>
       </footer>
     </div>

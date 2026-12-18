@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-lab-canvas: #F8FAFC;
-  --color-lab-surface: #FFFFFF;
-  --color-lab-subtle: #F1F5F9;
-  --color-lab-border: #E2E8F0;
-  --color-lab-navy: #1E3A5F;
+  --color-lab-canvas: #FFFFFF;
+  --color-lab-surface: #F7F8FA;
+  --color-lab-subtle: #F1F3F5;
+  --color-lab-border: #E5E7EB;
+  --color-lab-border-strong: #CBD5E1;
+  --color-lab-navy: #0F2942;
   --color-lab-blue: #1D4ED8;
-  --color-lab-gold: #D97706;
-  --color-lab-gold-soft: #FEF3C7;
-  --color-lab-ink: #0F172A;
-  --color-lab-muted: #475569;
+  --color-lab-gold: #B45309;
+  --color-lab-ink: #111827;
+  --color-lab-muted: #4B5563;
 }
 
 @layer base {
@@ -22,10 +22,16 @@
     font-family: var(--font-sans);
     background-color: var(--color-lab-canvas);
     color: var(--color-lab-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  h1, h2, h3, h4 {
+  h1, h2 {
     font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  h3, h4 {
+    font-family: var(--font-sans);
     text-wrap: balance;
   }
 

@@ -1,16 +1,13 @@
 import { useEffect, useState } from 'react';
 import {
-  AlertCircle,
-  CheckCircle2,
-  Code2,
+  Check,
   Eye,
   EyeOff,
   HelpCircle,
   Play,
   RotateCcw,
   Terminal,
-  Trophy,
-  XCircle,
+  X,
 } from 'lucide-react';
 import type {
   ChallengeProgress,
@@ -166,98 +163,100 @@ export function CodelabWorkspace({
   const allPassed = checked && correctCount === blankIds.length;
 
   return (
-    <div className="space-y-6">
-      {/* Sub-Tab Segmented Switcher */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
+    <div className="space-y-8">
+      {/* Editorial Underlined Sub-Tab Switcher */}
+      <div className="flex flex-col gap-3 border-b border-[#E5E7EB] sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex items-center gap-6 overflow-x-auto">
           <button
             type="button"
             onClick={() => setSubTab('codelab')}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`relative inline-flex items-center gap-2 pb-3 text-sm whitespace-nowrap transition-colors cursor-pointer ${
               subTab === 'codelab'
-                ? 'bg-[#1E3A5F] text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'font-semibold text-[#0F2942] border-b-2 border-[#0F2942] -mb-[1px]'
+                : 'font-medium text-[#6B7280] hover:text-[#111827]'
             }`}
           >
-            <Code2 className="h-3.5 w-3.5" />
-            1. Codelab Isi Kode
+            <span className="font-mono text-xs text-[#B45309]">01</span>
+            Codelab Isi Kode
             {savedProgress.passed && (
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+              <span className="font-mono text-[11px] font-medium text-[#15803D]">(Selesai)</span>
             )}
           </button>
           <button
             type="button"
             onClick={() => setSubTab('challenge')}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`relative inline-flex items-center gap-2 pb-3 text-sm whitespace-nowrap transition-colors cursor-pointer ${
               subTab === 'challenge'
-                ? 'bg-[#1E3A5F] text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'font-semibold text-[#0F2942] border-b-2 border-[#0F2942] -mb-[1px]'
+                : 'font-medium text-[#6B7280] hover:text-[#111827]'
             }`}
           >
-            <Trophy className="h-3.5 w-3.5" />
-            2. Tantangan Coding Praktikum
+            <span className="font-mono text-xs text-[#B45309]">02</span>
+            Tantangan Coding Praktikum
             {challengeProgress.passed && (
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+              <span className="font-mono text-[11px] font-medium text-[#15803D]">(Selesai)</span>
             )}
           </button>
         </div>
 
-        <div className="text-xs text-slate-500 tabular-nums">
-          Bobot Praktik: Codelab <strong className="text-slate-800">20%</strong> · Tantangan Coding{' '}
-          <strong className="text-slate-800">15%</strong>
+        <div className="pb-3 font-mono text-xs text-[#6B7280] tabular-nums">
+          Bobot: Codelab <span className="text-[#111827] font-medium">20%</span> · Tantangan{' '}
+          <span className="text-[#111827] font-medium">15%</span>
         </div>
       </div>
 
       {subTab === 'codelab' ? (
         <div className="space-y-6">
-          {/* Header & Instructions */}
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="text-xs font-medium text-[#475569]">
+          {/* Open-Canvas Brief & Controls */}
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="space-y-1.5 max-w-3xl">
+              <div className="font-mono text-xs text-[#6B7280] tabular-nums">
                 {exercise.fileName} · {blankIds.length} bagian kode harus dilengkapi
               </div>
-              <h3 className="text-xl font-bold text-[#0F172A]">{exercise.title}</h3>
-              <p className="text-sm text-[#475569] max-w-3xl">{exercise.context}</p>
+              <h3 className="font-display text-2xl font-semibold tracking-tight text-[#111827]">
+                {exercise.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-[#4B5563]">{exercise.context}</p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setShowHints((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] text-xs font-medium text-[#334155] whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#D1D5DB] bg-white px-3 py-2 text-xs font-medium text-[#374151] hover:border-[#9CA3AF] hover:text-[#111827] whitespace-nowrap cursor-pointer"
               >
-                <HelpCircle className="w-3.5 h-3.5 text-[#D97706]" />
-                {showHints ? 'Sembunyikan Petunjuk' : 'Lihat Petunjuk'}
+                <HelpCircle className="h-3.5 w-3.5 text-[#B45309]" />
+                {showHints ? 'Tutup Petunjuk' : 'Petunjuk'}
               </button>
               <button
                 type="button"
                 onClick={handleFillSolution}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] text-xs font-medium text-[#334155] whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#D1D5DB] bg-white px-3 py-2 text-xs font-medium text-[#374151] hover:border-[#9CA3AF] hover:text-[#111827] whitespace-nowrap cursor-pointer"
               >
-                <Eye className="w-3.5 h-3.5 text-[#1D4ED8]" /> Isi Solusi
+                <Eye className="h-3.5 w-3.5 text-[#0F2942]" /> Isi Solusi
               </button>
               <button
                 type="button"
                 onClick={handleResetCodelab}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] text-xs font-medium text-[#334155] whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#D1D5DB] bg-white px-3 py-2 text-xs font-medium text-[#374151] hover:border-[#9CA3AF] hover:text-[#111827] whitespace-nowrap cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" /> Reset
+                <RotateCcw className="h-3.5 w-3.5" /> Reset
               </button>
               <button
                 type="button"
                 onClick={handleCheckAndRun}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1E3A5F] hover:bg-[#162C49] text-white text-xs font-semibold whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#0F2942] px-4 py-2 text-xs font-semibold text-white hover:bg-[#193B5C] whitespace-nowrap cursor-pointer"
               >
-                <Play className="w-3.5 h-3.5" /> Periksa &amp; Jalankan
+                <Play className="h-3.5 w-3.5" /> Periksa &amp; Jalankan
               </button>
             </div>
           </div>
 
           {/* Main Split: Code Editor + Console / Hints */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
             {/* Java Code Canvas */}
-            <div className="lg:col-span-8 bg-[#0F172A] rounded-xl border border-slate-800 overflow-hidden">
-              <div className="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between text-xs text-slate-300 font-mono">
+            <div className="lg:col-span-8 overflow-hidden rounded-md border border-[#1F2937] bg-[#111827]">
+              <div className="flex items-center justify-between border-b border-[#1F2937] bg-[#0B1220] px-4 py-2.5 font-mono text-xs text-slate-300">
                 <span>{exercise.fileName}</span>
                 <span className="tabular-nums text-slate-400">
                   {checked
@@ -266,10 +265,10 @@ export function CodelabWorkspace({
                 </span>
               </div>
 
-              <div className="p-4 overflow-x-auto font-mono text-[13px] leading-7 text-slate-100">
+              <div className="overflow-x-auto p-4 font-mono text-[13px] leading-7 text-slate-100">
                 {exercise.lines.map((line) => (
                   <div key={line.lineNumber} className="flex items-baseline min-w-max">
-                    <span className="w-8 shrink-0 select-none text-right pr-3 text-slate-500 text-xs tabular-nums">
+                    <span className="w-8 shrink-0 select-none pr-3 text-right text-xs text-slate-500 tabular-nums">
                       {line.lineNumber}
                     </span>
                     <div className="whitespace-pre">
@@ -299,12 +298,12 @@ export function CodelabWorkspace({
                             placeholder={blank.placeholder}
                             aria-label={`Isian kode ${part.blankId}: ${blank.hint}`}
                             style={{ width: `${Math.max((blank.widthCh || 10) + 2, value.length + 3)}ch` }}
-                            className={`inline-block mx-0.5 px-1.5 py-0 rounded border font-mono text-[13px] leading-6 focus:outline-none transition-colors ${
+                            className={`mx-0.5 inline-block rounded border px-1.5 py-0 font-mono text-[13px] leading-6 transition-colors focus:outline-none ${
                               hasResult
                                 ? isValid
-                                  ? 'bg-emerald-950/90 border-emerald-400 text-emerald-200'
-                                  : 'bg-red-950/90 border-red-400 text-red-200'
-                                : 'bg-slate-800 border-amber-400/70 text-amber-200 focus:border-amber-300 focus:bg-slate-800'
+                                  ? 'border-emerald-400 bg-emerald-950/90 text-emerald-200'
+                                  : 'border-rose-400 bg-rose-950/90 text-rose-200'
+                                : 'border-amber-400/70 bg-slate-800 text-amber-200 focus:border-amber-300'
                             }`}
                           />
                         );
@@ -316,37 +315,30 @@ export function CodelabWorkspace({
             </div>
 
             {/* Right Panel: Terminal Output + Progressive Hints */}
-            <div className="lg:col-span-4 space-y-5">
+            <div className="lg:col-span-4 space-y-6">
               {/* Terminal Output */}
-              <div className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden">
-                <div className="px-4 py-3 border-b border-[#E2E8F0] flex items-center justify-between">
-                  <div className="inline-flex items-center gap-2 text-sm font-bold text-[#0F172A]">
-                    <Terminal className="w-4 h-4 text-[#1E3A5F]" /> Output Konsol Java
+              <div className="overflow-hidden rounded-md border border-[#E5E7EB]">
+                <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-[#F7F8FA] px-4 py-2.5">
+                  <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#111827]">
+                    <Terminal className="h-3.5 w-3.5 text-[#0F2942]" />
+                    Konsol Java
                   </div>
                   {checked && (
                     <span
-                      className={`inline-flex items-center gap-1 text-xs font-semibold ${
-                        allPassed ? 'text-emerald-700' : 'text-red-700'
+                      className={`font-mono text-xs font-semibold ${
+                        allPassed ? 'text-[#15803D]' : 'text-[#B91C1C]'
                       }`}
                     >
-                      {allPassed ? (
-                        <>
-                          <CheckCircle2 className="w-3.5 h-3.5" /> Lulus 100%
-                        </>
-                      ) : (
-                        <>
-                          <AlertCircle className="w-3.5 h-3.5" /> Perlu Perbaikan
-                        </>
-                      )}
+                      {allPassed ? 'Lulus 100%' : 'Perlu Perbaikan'}
                     </span>
                   )}
                 </div>
 
-                <div className="bg-[#0F172A] text-slate-200 p-4 font-mono text-xs leading-6 min-h-[190px] overflow-x-auto">
+                <div className="min-h-[200px] overflow-x-auto bg-[#111827] p-4 font-mono text-xs leading-6 text-slate-200">
                   {!checked ? (
                     <div className="text-slate-400">
-                      Lengkapi seluruh kolom berwarna kuning pada editor kode di sebelah kiri, lalu klik{' '}
-                      <span className="text-amber-300">Periksa &amp; Jalankan</span> untuk melihat hasil eksekusi program.
+                      Lengkapi seluruh bagian rumpang pada editor di sebelah kiri, lalu pilih{' '}
+                      <span className="text-amber-300">Periksa &amp; Jalankan</span> untuk menguji keluaran program.
                     </div>
                   ) : allPassed ? (
                     <div className="space-y-0.5 text-emerald-300">
@@ -357,16 +349,16 @@ export function CodelabWorkspace({
                       ))}
                     </div>
                   ) : (
-                    <div className="space-y-2">
-                      <div className="text-rose-400 font-semibold">
+                    <div className="space-y-2.5">
+                      <div className="font-semibold text-rose-400">
                         CompilationError: {blankIds.length - correctCount} bagian kode belum tepat.
                       </div>
                       <ul className="space-y-1.5 text-slate-300">
                         {blankIds
                           .filter((id) => !validationMap[id])
                           .map((id) => (
-                            <li key={id} className="text-xs">
-                              • Bagian <span className="text-amber-300">{id.toUpperCase()}</span>:{' '}
+                            <li key={id} className="text-xs leading-relaxed">
+                              — <span className="text-amber-300">{id.toUpperCase()}</span>:{' '}
                               {exercise.blanks[id].hint}
                             </li>
                           ))}
@@ -376,15 +368,17 @@ export function CodelabWorkspace({
                 </div>
               </div>
 
-              {/* Hints Drawer */}
+              {/* Hints Panel */}
               {showHints && (
-                <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 space-y-3">
-                  <div className="text-sm font-bold text-[#0F172A]">Petunjuk Pengerjaan</div>
-                  <ul className="space-y-2 text-xs text-[#334155]">
+                <div className="border-t-2 border-[#0F2942] bg-[#F7F8FA] p-5">
+                  <div className="text-sm font-semibold text-[#111827]">Catatan Petunjuk</div>
+                  <ul className="mt-3 divide-y divide-[#E5E7EB] text-xs text-[#374151]">
                     {blankIds.map((id, i) => (
-                      <li key={id} className="pb-2 border-b border-[#F1F5F9] last:border-0 last:pb-0">
-                        <span className="font-mono font-semibold text-[#1E3A5F]">Isian #{i + 1}:</span>{' '}
-                        {exercise.blanks[id].hint}
+                      <li key={id} className="flex items-start gap-2.5 py-2.5 first:pt-0 last:pb-0">
+                        <span className="font-mono text-[11px] font-semibold text-[#B45309] tabular-nums">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span className="leading-relaxed">{exercise.blanks[id].hint}</span>
                       </li>
                     ))}
                   </ul>
@@ -396,71 +390,75 @@ export function CodelabWorkspace({
       ) : (
         /* Sub-tab 2: Tantangan Coding Praktikum */
         <div className="space-y-6">
-          {/* Challenge Brief Header */}
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-6 space-y-4">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-              <div className="space-y-1.5">
-                <div className="text-xs font-semibold text-[#D97706]">
-                  Tantangan Proyek · {challenge.projectName}
+          {/* Open-Canvas Challenge Brief */}
+          <div className="space-y-5">
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+              <div className="space-y-1.5 max-w-3xl">
+                <div className="font-mono text-xs font-medium text-[#B45309]">
+                  Studi Kasus Praktikum · {challenge.projectName}
                 </div>
-                <h3 className="text-xl font-bold text-[#0F172A]">{challenge.title}</h3>
-                <p className="max-w-3xl text-sm leading-relaxed text-[#475569]">
-                  {challenge.scenario}
-                </p>
+                <h3 className="font-display text-2xl font-semibold tracking-tight text-[#111827]">
+                  {challenge.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-[#4B5563]">{challenge.scenario}</p>
               </div>
+
               <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowReference((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#334155] whitespace-nowrap hover:bg-[#F8FAFC] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#D1D5DB] bg-white px-3 py-2 text-xs font-medium text-[#374151] hover:border-[#9CA3AF] hover:text-[#111827] whitespace-nowrap cursor-pointer"
                 >
                   {showReference ? (
                     <>
-                      <EyeOff className="h-3.5 w-3.5 text-[#1D4ED8]" /> Sembunyikan Referensi
+                      <EyeOff className="h-3.5 w-3.5 text-[#0F2942]" /> Tutup Referensi
                     </>
                   ) : (
                     <>
-                      <Eye className="h-3.5 w-3.5 text-[#1D4ED8]" /> Lihat Referensi Solusi
+                      <Eye className="h-3.5 w-3.5 text-[#0F2942]" /> Referensi Solusi
                     </>
                   )}
                 </button>
                 <button
                   type="button"
                   onClick={handleResetChallenge}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#334155] whitespace-nowrap hover:bg-[#F8FAFC] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#D1D5DB] bg-white px-3 py-2 text-xs font-medium text-[#374151] hover:border-[#9CA3AF] hover:text-[#111827] whitespace-nowrap cursor-pointer"
                 >
                   <RotateCcw className="h-3.5 w-3.5" /> Reset Template
                 </button>
                 <button
                   type="button"
                   onClick={handleCheckChallenge}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A5F] px-4 py-2 text-xs font-semibold text-white whitespace-nowrap hover:bg-[#162C49] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#0F2942] px-4 py-2 text-xs font-semibold text-white hover:bg-[#193B5C] whitespace-nowrap cursor-pointer"
                 >
-                  <Play className="h-3.5 w-3.5" /> Periksa Solusi Tantangan
+                  <Play className="h-3.5 w-3.5" /> Periksa Solusi
                 </button>
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <div className="text-xs font-bold text-[#1E3A5F]">
-                Spesifikasi Wajib Implementasi:
+            {/* Specifications Strip */}
+            <div className="border-y border-[#E5E7EB] bg-[#F7F8FA] px-5 py-4">
+              <div className="text-xs font-semibold text-[#0F2942]">
+                Spesifikasi Wajib Implementasi
               </div>
-              <ul className="mt-2 grid gap-1.5 text-xs text-slate-700 sm:grid-cols-2">
+              <ol className="mt-2.5 grid gap-2 text-xs text-[#374151] sm:grid-cols-2">
                 {challenge.requirements.map((req, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1D4ED8]" />
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <span className="font-mono text-[11px] font-semibold text-[#B45309] tabular-nums mt-0.5">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
                     <span className="leading-relaxed">{req}</span>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </div>
           </div>
 
           {/* Code Editor + Rubric Checker */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-8 space-y-4">
-              <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0F172A]">
-                <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-4 py-2.5 font-mono text-xs text-slate-300">
+            <div className="lg:col-span-8 space-y-5">
+              <div className="overflow-hidden rounded-md border border-[#1F2937] bg-[#111827]">
+                <div className="flex items-center justify-between border-b border-[#1F2937] bg-[#0B1220] px-4 py-2.5 font-mono text-xs text-slate-300">
                   <span>Editor Kode Java — Tantangan Praktikum</span>
                   <span className="text-slate-400 tabular-nums">
                     {challengeCode.split('\n').length} baris
@@ -472,83 +470,92 @@ export function CodelabWorkspace({
                   spellCheck={false}
                   rows={18}
                   aria-label="Editor kode Java untuk Tantangan Coding Praktikum"
-                  className="w-full resize-y bg-[#0F172A] p-4 font-mono text-[13px] leading-6 text-slate-100 focus:outline-none"
+                  className="w-full resize-y bg-[#111827] p-4 font-mono text-[13px] leading-6 text-slate-100 focus:outline-none"
                 />
               </div>
 
               {showReference && (
-                <div className="overflow-hidden rounded-xl border border-amber-200 bg-white">
-                  <div className="flex items-center justify-between border-b border-amber-200 bg-amber-50 px-4 py-2.5">
-                    <span className="text-xs font-bold text-amber-900">
-                      Referensi Solusi Java (Pelajari logikanya sebelum menyalin)
+                <div className="overflow-hidden rounded-md border border-[#D1D5DB]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] bg-[#F7F8FA] px-4 py-2.5">
+                    <span className="text-xs font-semibold text-[#111827]">
+                      Referensi Solusi Java — pelajari struktur logikanya sebelum menyalin
                     </span>
                     <button
                       type="button"
                       onClick={handleUseReference}
-                      className="rounded-lg bg-[#D97706] px-3 py-1 text-[11px] font-semibold text-white hover:bg-amber-600 cursor-pointer"
+                      className="rounded-md border border-[#0F2942] bg-white px-3 py-1 text-xs font-medium text-[#0F2942] hover:bg-[#0F2942] hover:text-white transition-colors cursor-pointer"
                     >
                       Salin ke Editor &amp; Uji
                     </button>
                   </div>
-                  <pre className="overflow-x-auto bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100">
+                  <pre className="overflow-x-auto bg-[#111827] p-4 font-mono text-xs leading-relaxed text-slate-100">
                     <code>{challenge.solutionCode}</code>
                   </pre>
                 </div>
               )}
             </div>
 
-            {/* Right Panel: Rubric Checklist & Expected Output */}
-            <div className="lg:col-span-4 space-y-5">
-              <div className="rounded-xl border border-[#E2E8F0] bg-white overflow-hidden">
-                <div className="flex items-center justify-between border-b border-[#E2E8F0] px-4 py-3">
-                  <div className="inline-flex items-center gap-2 text-sm font-bold text-[#0F172A]">
-                    <Trophy className="h-4 w-4 text-[#D97706]" />
+            {/* Right Panel: Hairline Rubric Ledger & Expected Output */}
+            <div className="lg:col-span-4 space-y-6">
+              <div className="border-t-2 border-[#0F2942] border-x border-b border-[#E5E7EB] bg-white">
+                <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-[#F7F8FA] px-4 py-3">
+                  <span className="text-xs font-semibold text-[#111827]">
                     Rubrik Pengecekan Otomatis
-                  </div>
+                  </span>
                   <span
                     className={`font-mono text-xs font-bold tabular-nums ${
-                      challengeEval.passed ? 'text-emerald-700' : 'text-[#1E3A5F]'
+                      challengeEval.passed ? 'text-[#15803D]' : 'text-[#0F2942]'
                     }`}
                   >
-                    {challengeEval.score}%
+                    {challengeEval.passedCount}/{challengeEval.results.length} · {challengeEval.score}%
                   </span>
                 </div>
-                <div className="p-4 space-y-2.5">
+                <ul className="divide-y divide-[#E5E7EB]">
                   {challengeEval.results.map((item) => (
-                    <div
+                    <li
                       key={item.id}
-                      className={`flex items-start gap-2.5 rounded-lg border p-2.5 text-xs ${
-                        item.matched
-                          ? 'border-emerald-200 bg-emerald-50/70 text-emerald-950'
-                          : challengeChecked
-                          ? 'border-rose-200 bg-rose-50/70 text-rose-950'
-                          : 'border-slate-200 bg-slate-50 text-slate-700'
-                      }`}
+                      className="flex items-start justify-between gap-3 px-4 py-3 text-xs"
                     >
-                      {item.matched ? (
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                      ) : challengeChecked ? (
-                        <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
-                      ) : (
-                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-                      )}
-                      <span className="leading-snug">{item.label}</span>
-                    </div>
+                      <span className="leading-snug text-[#1F2937]">{item.label}</span>
+                      <span
+                        className={`inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-medium ${
+                          item.matched
+                            ? 'text-[#15803D]'
+                            : challengeChecked
+                            ? 'text-[#B91C1C]'
+                            : 'text-[#6B7280]'
+                        }`}
+                      >
+                        {item.matched ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" /> Terpenuhi
+                          </>
+                        ) : challengeChecked ? (
+                          <>
+                            <X className="h-3.5 w-3.5" /> Belum
+                          </>
+                        ) : (
+                          'Menunggu'
+                        )}
+                      </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
-              <div className="rounded-xl border border-[#E2E8F0] bg-white overflow-hidden">
-                <div className="flex items-center justify-between border-b border-[#E2E8F0] px-4 py-3">
-                  <div className="inline-flex items-center gap-2 text-sm font-bold text-[#0F172A]">
-                    <Terminal className="h-4 w-4 text-[#1E3A5F]" />
+              <div className="overflow-hidden rounded-md border border-[#E5E7EB]">
+                <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-[#F7F8FA] px-4 py-2.5">
+                  <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#111827]">
+                    <Terminal className="h-3.5 w-3.5 text-[#0F2942]" />
                     Simulasi Output Proyek
                   </div>
                   {challengeChecked && challengeEval.passed && (
-                    <span className="text-xs font-semibold text-emerald-700">Terverifikasi</span>
+                    <span className="font-mono text-xs font-semibold text-[#15803D]">
+                      Terverifikasi
+                    </span>
                   )}
                 </div>
-                <div className="bg-[#0F172A] p-4 font-mono text-xs leading-6 text-slate-200 overflow-x-auto">
+                <div className="overflow-x-auto bg-[#111827] p-4 font-mono text-xs leading-6 text-slate-200">
                   {challengeChecked && challengeEval.passed ? (
                     <div className="space-y-0.5 text-emerald-300">
                       {challenge.expectedOutput.map((line, i) => (
@@ -559,8 +566,8 @@ export function CodelabWorkspace({
                     </div>
                   ) : (
                     <div className="text-slate-400">
-                      Lengkapi kode Java sesuai seluruh rubrik di atas lalu klik{' '}
-                      <span className="text-amber-300">Periksa Solusi Tantangan</span> untuk memverifikasi kelulusan (+15 poin).
+                      Penuhi seluruh kriteria rubrik di atas lalu klik{' '}
+                      <span className="text-amber-300">Periksa Solusi</span> untuk memverifikasi kelulusan (+15 poin).
                     </div>
                   )}
                 </div>

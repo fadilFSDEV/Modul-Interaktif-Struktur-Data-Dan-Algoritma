@@ -1,12 +1,4 @@
-import {
-  ArrowLeft,
-  BookOpen,
-  CheckCircle2,
-  ClipboardCheck,
-  Code2,
-  Cpu,
-  Layers,
-} from 'lucide-react';
+import { ArrowLeft, Check } from 'lucide-react';
 import type { LabId, LabProgress, ModuleDefinition, ModuleId, WorkspaceTab } from '../types';
 import { getModulesByLab } from '../data/curriculum';
 import { calculateModuleScore, getGradeInfo, LAB_META } from '../utils/grading';
@@ -101,71 +93,66 @@ export function ModuleWorkspace({
     labProgress.codelab[module.id].passed && labProgress.challenge[module.id].passed;
   const quizComplete = labProgress.quiz[module.id].completed;
 
-  const tabs: { id: WorkspaceTab; label: string; icon: typeof BookOpen; done: boolean }[] = [
-    { id: 'lesson', label: '1. Materi & Simulasi', icon: BookOpen, done: lessonComplete },
-    { id: 'codelab', label: '2. Codelab & Tantangan', icon: Code2, done: practiceComplete },
-    { id: 'quiz', label: '3. Kuis & Soal', icon: ClipboardCheck, done: quizComplete },
+  const tabs: { id: WorkspaceTab; num: string; label: string; done: boolean }[] = [
+    { id: 'lesson', num: '01', label: 'Materi & Simulasi', done: lessonComplete },
+    { id: 'codelab', num: '02', label: 'Codelab & Tantangan', done: practiceComplete },
+    { id: 'quiz', num: '03', label: 'Kuis & Soal', done: quizComplete },
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Top Strip: Back + Lab Track Switcher + Module Selector */}
-      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 sm:p-5 space-y-4">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-3">
+    <div className="space-y-8">
+      {/* Unified Open-Canvas Editorial Workspace Header */}
+      <div className="space-y-6">
+        {/* Top Utility Strip: Back + Lab Track Switcher + Score */}
+        <div className="flex flex-col gap-3 border-b border-[#E5E7EB] pb-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
             <button
               type="button"
               onClick={onBackHome}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#475569] hover:text-[#1E3A5F] whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-medium text-[#4B5563] hover:text-[#111827] whitespace-nowrap cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Beranda
             </button>
-            <span className="text-slate-300">|</span>
-            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
+            <span className="text-[#D1D5DB]" aria-hidden="true">/</span>
+            <div className="flex items-center gap-4">
               <button
                 type="button"
                 onClick={() => onSelectLab('struktur-data')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                className={`whitespace-nowrap transition-colors cursor-pointer ${
                   labId === 'struktur-data'
-                    ? 'bg-[#1E3A5F] text-white shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'font-semibold text-[#0F2942] underline decoration-[#B45309] decoration-2 underline-offset-4'
+                    : 'font-medium text-[#6B7280] hover:text-[#111827]'
                 }`}
               >
-                <Layers className="h-3.5 w-3.5" />
                 Lab Struktur Data
               </button>
               <button
                 type="button"
                 onClick={() => onSelectLab('algoritma')}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                className={`whitespace-nowrap transition-colors cursor-pointer ${
                   labId === 'algoritma'
-                    ? 'bg-[#1E3A5F] text-white shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'font-semibold text-[#0F2942] underline decoration-[#B45309] decoration-2 underline-offset-4'
+                    : 'font-medium text-[#6B7280] hover:text-[#111827]'
                 }`}
               >
-                <Cpu className="h-3.5 w-3.5" />
                 Lab Algoritma Pemrograman
               </button>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 text-xs">
-            <span className="text-slate-500">
-              Nilai Modul {module.id}:{' '}
-              <strong className="font-mono text-sm text-[#0F172A] tabular-nums">
-                {moduleScore}/100
-              </strong>
-            </span>
-            <span className="text-slate-300">·</span>
-            <span className="font-mono font-bold text-[#1E3A5F]">
+          <div className="flex items-center gap-2 text-xs text-[#4B5563] tabular-nums">
+            <span>Nilai Modul 0{module.id}:</span>
+            <span className="font-mono font-semibold text-[#111827]">{moduleScore}/100</span>
+            <span className="text-[#D1D5DB]" aria-hidden="true">·</span>
+            <span className="font-mono font-semibold text-[#0F2942]">
               {grade.letter} ({grade.label})
             </span>
           </div>
         </div>
 
-        {/* M1 - M6 Selector Strip */}
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        {/* Compact Horizontal 6-Module Chapter Index */}
+        <div className="grid grid-cols-2 border-t border-l border-[#E5E7EB] sm:grid-cols-3 lg:grid-cols-6">
           {labModules.map((m) => {
             const isCurrent = m.id === module.id;
             const mScore = calculateModuleScore(labProgress, m.id);
@@ -174,62 +161,58 @@ export function ModuleWorkspace({
                 key={m.id}
                 type="button"
                 onClick={() => onSelectModule(m.id)}
-                className={`rounded-xl border px-3 py-2 text-left transition-colors cursor-pointer ${
+                className={`border-r border-b border-[#E5E7EB] px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
                   isCurrent
-                    ? 'border-[#1E3A5F] bg-[#1E3A5F] text-white shadow-sm'
-                    : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:border-[#94A3B8] hover:bg-white'
+                    ? 'bg-[#0F2942] text-white'
+                    : 'bg-white text-[#374151] hover:bg-[#F7F8FA]'
                 }`}
               >
-                <div className="flex items-center justify-between text-[11px] font-semibold">
-                  <span className={isCurrent ? 'text-amber-300' : 'text-[#1D4ED8]'}>
-                    Modul {m.id}
+                <div className="flex items-center justify-between font-mono text-[11px] tabular-nums">
+                  <span className={isCurrent ? 'text-[#FCD34D] font-semibold' : 'text-[#B45309] font-medium'}>
+                    0{m.id}
                   </span>
-                  <span className="font-mono tabular-nums opacity-80">{mScore}%</span>
+                  <span className={isCurrent ? 'text-white/75' : 'text-[#9CA3AF]'}>{mScore}%</span>
                 </div>
-                <div className="mt-0.5 truncate text-xs font-bold">{m.shortTitle}</div>
+                <div className="mt-0.5 truncate text-xs font-semibold">{m.shortTitle}</div>
               </button>
             );
           })}
         </div>
-      </div>
 
-      {/* Module Banner & 3-Stage Tab Bar */}
-      <div className="rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden">
-        <div className="px-5 py-4 sm:px-6 border-b border-[#E2E8F0] flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="text-xs font-semibold text-[#475569]">
-              {labMeta.name} · Modul {module.id} · {labMeta.projectSeries}
+        {/* Module Title & Underlined 3-Stage Tabs */}
+        <div className="space-y-5 pt-1">
+          <div className="space-y-1.5">
+            <div className="text-xs text-[#6B7280]">
+              {labMeta.name} · Modul 0{module.id} · {labMeta.projectSeries}
             </div>
-            <h1 className="mt-0.5 text-xl font-extrabold tracking-tight text-[#0F172A] sm:text-2xl">
+            <h1 className="font-display text-2xl font-semibold tracking-tight text-[#111827] sm:text-3xl">
               {module.title}
             </h1>
           </div>
-          <div className="text-xs font-medium text-[#475569]">
-            Alur Belajar: Materi → Simulasi → Codelab &amp; Tantangan → Kuis
-          </div>
-        </div>
 
-        <div className="flex overflow-x-auto border-b border-[#E2E8F0] bg-[#F8FAFC] px-3 sm:px-5">
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onSelectTab(tab.id)}
-                className={`relative inline-flex items-center gap-2 border-b-2 px-4 py-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                  isActive
-                    ? 'border-[#1E3A5F] text-[#1E3A5F] bg-white'
-                    : 'border-transparent text-[#475569] hover:text-[#0F172A]'
-                }`}
-              >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{tab.label}</span>
-                {tab.done && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />}
-              </button>
-            );
-          })}
+          <div className="flex overflow-x-auto border-b border-[#E5E7EB] gap-6 sm:gap-8">
+            {tabs.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => onSelectTab(tab.id)}
+                  className={`relative -mb-px inline-flex items-center gap-2 border-b-2 pb-3.5 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    isActive
+                      ? 'border-[#0F2942] text-[#0F2942]'
+                      : 'border-transparent text-[#6B7280] hover:text-[#111827]'
+                  }`}
+                >
+                  <span className="font-mono text-xs text-[#B45309]">{tab.num}</span>
+                  <span>{tab.label}</span>
+                  {tab.done && (
+                    <Check className="h-3.5 w-3.5 shrink-0 text-[#047857]" aria-label="Selesai" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -260,7 +243,7 @@ export function ModuleWorkspace({
         {activeTab === 'quiz' && (
           <QuizWorkspace
             labId={labId}
-            moduleTitle={`Modul ${module.id}: ${module.shortTitle}`}
+            moduleTitle={`Modul 0${module.id}: ${module.shortTitle}`}
             questions={module.quiz}
             savedProgress={labProgress.quiz[module.id]}
             onSubmitQuiz={onSubmitQuiz}
