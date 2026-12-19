@@ -1,20 +1,14 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
-import type { LabId, ModuleId, WorkspaceTab } from './types';
+import { useEffect, useState } from 'react';
+import { ArrowRight, Code2, Palette } from 'lucide-react';
 import { getModuleById } from './data/curriculum';
+import type { AppView, LabId, ModuleId, WorkspaceTab } from './types';
 import { useProgress } from './utils/grading';
-import { HomeView } from './components/HomeView';
-import { ModuleWorkspace } from './components/ModuleWorkspace';
-import { GradebookView } from './components/GradebookView';
+import { applyUiTheme, loadUiTheme, UI_THEMES, type UiThemeId } from './utils/theme';
+import { GradebookView } from './views/GradebookView';
+import { HomeView } from './views/HomeView';
+import { ModuleWorkspace } from './views/ModuleWorkspace';
 
-type AppView = 'home' | 'module' | 'gradebook';
-
-export default function App() {
+export function App() {
   const {
     progress,
     setActiveLab,
@@ -33,6 +27,11 @@ export default function App() {
     progress.labs[progress.activeLabId].lastVisitedModuleId
   );
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('lesson');
+  const [theme, setTheme] = useState<UiThemeId>(() => loadUiTheme());
+
+  useEffect(() => {
+    applyUiTheme(theme);
+  }, [theme]);
 
   const openModule = (labId: LabId, moduleId: ModuleId, tab: WorkspaceTab = 'lesson') => {
     setActiveLabId(labId);
@@ -57,50 +56,60 @@ export default function App() {
   const activeModule = getModuleById(activeLabId, activeModuleId);
   const activeLabProgress = progress.labs[activeLabId];
 
-  const navItemClass = (active: boolean) =>
-    `relative py-5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+  const navPillClass = (active: boolean) =>
+    `rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer ${
       active
-        ? 'text-[#0F2942] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#0F2942]'
-        : 'text-[#4B5563] hover:text-[#111827]'
+        ? 'bg-app-surface text-app-brand shadow-sm ring-1 ring-app-border-strong'
+        : 'text-app-muted hover:text-app-ink'
     }`;
 
   return (
-    <div className="min-h-screen bg-white text-[#111827] flex flex-col">
-      {/* Strict 3-Zone Single-Row Editorial Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-xs">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 sm:px-8">
-          {/* Zone 1: Brand Wordmark */}
+    <div className="min-h-screen flex flex-col text-app-ink">
+      <header className="sticky top-0 z-30 border-b border-app-border bg-app-surface/85 backdrop-blur-md">
+        <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-2.5 sm:px-8">
           <button
             type="button"
             onClick={() => {
               setView('home');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="font-display text-lg font-semibold tracking-tight text-[#0F2942] whitespace-nowrap shrink-0 cursor-pointer"
+            className="group flex items-center gap-3 text-left cursor-pointer"
           >
-            Lab Informatika
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-app-border-strong bg-app-elevated text-app-brand transition-colors group-hover:border-app-brand">
+              <Code2 className="h-4 w-4" />
+            </span>
+            <div>
+              <span className="block font-serif text-base font-semibold tracking-tight text-app-ink sm:text-lg">
+                Lab Informatika
+              </span>
+              <span className="block font-mono text-[11px] text-app-muted">
+                Struktur Data &amp; Algoritma Java
+              </span>
+            </div>
           </button>
 
-          {/* Zone 2: Clean Single-Line Nav Links */}
-          <nav className="hidden md:flex items-center gap-7" aria-label="Navigasi utama">
+          <nav
+            className="hidden md:flex items-center gap-1 rounded-lg border border-app-border bg-app-elevated/80 p-1"
+            aria-label="Navigasi utama"
+          >
             <button
               type="button"
               onClick={() => setView('home')}
-              className={navItemClass(view === 'home')}
+              className={navPillClass(view === 'home')}
             >
               Beranda
             </button>
             <button
               type="button"
               onClick={() => openLabWorkspace('struktur-data')}
-              className={navItemClass(view === 'module' && activeLabId === 'struktur-data')}
+              className={navPillClass(view === 'module' && activeLabId === 'struktur-data')}
             >
               Struktur Data
             </button>
             <button
               type="button"
               onClick={() => openLabWorkspace('algoritma')}
-              className={navItemClass(view === 'module' && activeLabId === 'algoritma')}
+              className={navPillClass(view === 'module' && activeLabId === 'algoritma')}
             >
               Algoritma
             </button>
@@ -110,29 +119,59 @@ export default function App() {
                 setView('gradebook');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={navItemClass(view === 'gradebook')}
+              className={navPillClass(view === 'gradebook')}
             >
               Rekap Nilai
             </button>
           </nav>
 
-          {/* Zone 3: Single Primary Action */}
-          <button
-            type="button"
-            onClick={() => openLabWorkspace(activeLabId)}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#0F2942] px-4 py-2 text-xs sm:text-sm font-medium text-white whitespace-nowrap shrink-0 hover:bg-[#193B5C] transition-colors cursor-pointer"
-          >
-            Lanjutkan
-            <ArrowRight className="h-3.5 w-3.5" />
-          </button>
+          <div className="flex items-center gap-2.5">
+            <div
+              role="group"
+              aria-label="Pilih Tema Tampilan"
+              className="flex items-center gap-1 rounded-lg border border-app-border bg-app-elevated/80 p-1"
+            >
+              <Palette className="ml-1.5 hidden h-3.5 w-3.5 text-app-muted sm:inline" />
+              {UI_THEMES.map((option) => {
+                const isSelected = theme === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => setTheme(option.id)}
+                    title={`Tema ${option.label}`}
+                    className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-mono text-[11px] transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-app-surface font-semibold text-app-ink ring-1 ring-app-border-strong'
+                        : 'text-app-muted hover:text-app-ink'
+                    }`}
+                  >
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: option.swatch }}
+                    />
+                    <span>{option.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => openLabWorkspace(activeLabId)}
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-app-primary px-3.5 py-1.5 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-app-primary-hover cursor-pointer"
+            >
+              Lanjutkan
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Compact Nav Row */}
-        <div className="flex md:hidden items-center justify-around border-t border-[#F1F3F5] px-3 py-2.5 text-xs font-medium">
+        <div className="flex md:hidden items-center justify-around border-t border-app-border bg-app-elevated/60 px-3 py-2 text-xs font-medium">
           <button
             type="button"
             onClick={() => setView('home')}
-            className={view === 'home' ? 'text-[#0F2942] font-semibold' : 'text-[#4B5563]'}
+            className={view === 'home' ? 'text-app-brand font-semibold' : 'text-app-muted'}
           >
             Beranda
           </button>
@@ -141,8 +180,8 @@ export default function App() {
             onClick={() => openLabWorkspace('struktur-data')}
             className={
               view === 'module' && activeLabId === 'struktur-data'
-                ? 'text-[#0F2942] font-semibold'
-                : 'text-[#4B5563]'
+                ? 'text-app-brand font-semibold'
+                : 'text-app-muted'
             }
           >
             Struktur Data
@@ -152,8 +191,8 @@ export default function App() {
             onClick={() => openLabWorkspace('algoritma')}
             className={
               view === 'module' && activeLabId === 'algoritma'
-                ? 'text-[#0F2942] font-semibold'
-                : 'text-[#4B5563]'
+                ? 'text-app-brand font-semibold'
+                : 'text-app-muted'
             }
           >
             Algoritma
@@ -161,15 +200,14 @@ export default function App() {
           <button
             type="button"
             onClick={() => setView('gradebook')}
-            className={view === 'gradebook' ? 'text-[#0F2942] font-semibold' : 'text-[#4B5563]'}
+            className={view === 'gradebook' ? 'text-app-brand font-semibold' : 'text-app-muted'}
           >
             Rekap Nilai
           </button>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8 sm:py-12">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8 sm:py-11">
         {view === 'home' && (
           <HomeView
             progress={progress}
@@ -189,8 +227,11 @@ export default function App() {
             module={activeModule}
             labProgress={activeLabProgress}
             activeTab={activeTab}
-            onSelectLab={(nextLab) => openLabWorkspace(nextLab)}
-            onSelectModule={(nextMod) => openModule(activeLabId, nextMod, 'lesson')}
+            onSelectLab={(nextLab) => {
+              const targetMod = progress.labs[nextLab].lastVisitedModuleId;
+              openModule(nextLab, targetMod, 'lesson');
+            }}
+            onSelectModule={(id) => openModule(activeLabId, id, 'lesson')}
             onSelectTab={(tab) => {
               setActiveTab(tab);
               window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -218,16 +259,20 @@ export default function App() {
             progress={progress}
             initialLabId={activeLabId}
             onOpenModule={openModule}
-            onResetLab={(labId) => resetLabProgress(labId)}
+            onResetLab={resetLabProgress}
           />
         )}
       </main>
 
-      {/* Quiet Editorial Footer */}
-      <footer className="border-t border-[#E5E7EB] bg-white py-6">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-5 text-xs text-[#6B7280] sm:flex-row sm:items-center sm:px-8">
-          <span>Lab Informatika · Praktikum Struktur Data &amp; Algoritma Pemrograman</span>
-          <span>Catatan progres dan latihan tersimpan lokal di peramban ini.</span>
+      <footer className="mt-14 border-t border-app-border bg-app-surface/75">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-xs text-app-muted sm:px-8">
+          <p>
+            Laboratorium Informatika — Praktikum Struktur Data &amp; Algoritma Pemrograman Java (12
+            Modul)
+          </p>
+          <p className="font-mono text-[11px]">
+            Progres, Nilai &amp; Pilihan Tema Tersimpan Otomatis di Browser
+          </p>
         </div>
       </footer>
     </div>

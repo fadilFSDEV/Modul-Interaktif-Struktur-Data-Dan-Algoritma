@@ -225,9 +225,9 @@ export function RecursiveSortSimulator({ onInteract }: RecursiveSortSimulatorPro
 
   return (
     <div className="grid gap-5 lg:grid-cols-12">
-      <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-4 lg:col-span-4">
+      <div className="space-y-4 rounded-xl border border-app-border bg-app-elevated p-4 lg:col-span-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-wide text-app-muted">
             Algoritma Divide & Conquer
           </p>
           <div className="mt-2 grid grid-cols-2 gap-2">
@@ -237,7 +237,7 @@ export function RecursiveSortSimulator({ onInteract }: RecursiveSortSimulatorPro
               className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
                 algo === 'merge'
                   ? 'bg-[#1D4ED8] text-white'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                  : 'border border-app-border bg-app-surface text-app-body hover:bg-app-hover'
               }`}
             >
               Merge Sort
@@ -248,7 +248,7 @@ export function RecursiveSortSimulator({ onInteract }: RecursiveSortSimulatorPro
               className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
                 algo === 'quick'
                   ? 'bg-[#1D4ED8] text-white'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                  : 'border border-app-border bg-app-surface text-app-body hover:bg-app-hover'
               }`}
             >
               Quick Sort
@@ -257,26 +257,26 @@ export function RecursiveSortSimulator({ onInteract }: RecursiveSortSimulatorPro
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Arah Urutan</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-app-muted">Arah Urutan</p>
           <button
             type="button"
             onClick={() => resetWith(algo, order === 'asc' ? 'desc' : 'asc', baseArray)}
-            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-app-border bg-app-surface px-3 py-2 text-xs font-semibold text-app-body hover:bg-app-hover"
           >
-            <ArrowDownUp className="h-3.5 w-3.5 text-[#1D4ED8]" />
+            <ArrowDownUp className="h-3.5 w-3.5 text-app-brand" />
             {order === 'asc' ? 'Ascending' : 'Descending'}
           </button>
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Preset Data</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-app-muted">Preset Data</p>
           <div className="mt-2 flex flex-col gap-1.5">
             {PRESETS.map((p) => (
               <button
                 key={p.label}
                 type="button"
                 onClick={() => resetWith(algo, order, p.data)}
-                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-left text-xs font-medium text-slate-700 hover:border-blue-300 hover:text-[#1D4ED8]"
+                className="rounded-lg border border-app-border bg-app-surface px-3 py-1.5 text-left text-xs font-medium text-app-body hover:border-blue-300 hover:text-app-brand"
               >
                 {p.label}
               </button>
@@ -284,27 +284,27 @@ export function RecursiveSortSimulator({ onInteract }: RecursiveSortSimulatorPro
           </div>
         </div>
 
-        <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
+        <div className="rounded-lg border border-app-border bg-app-surface p-3 text-xs">
           <div className="text-[11px] font-semibold uppercase text-slate-400">Fase Rekursi</div>
-          <div className="mt-1 font-bold text-[#1E3A5F]">{current.phase}</div>
-          <div className="mt-1 font-mono text-[11px] text-slate-500 tabular-nums">
+          <div className="mt-1 font-bold text-app-brand">{current.phase}</div>
+          <div className="mt-1 font-mono text-[11px] text-app-muted tabular-nums">
             Rentang aktif:{' '}
             {current.range ? `[${current.range[0]} .. ${current.range[1]}]` : 'Semua selesai'}
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 lg:col-span-8">
+      <div className="flex flex-col justify-between rounded-xl border border-app-border bg-app-surface p-5 lg:col-span-8">
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-app-border pb-4">
             <div>
-              <h4 className="text-sm font-bold text-[#1E3A5F]">
+              <h4 className="text-sm font-bold text-app-brand">
                 {algo === 'merge' ? 'Merge Sort (Divide & Combine)' : 'Quick Sort (Pivot Partitioning)'} · Langkah{' '}
                 <span className="tabular-nums">
                   {stepIdx}/{steps.length - 1}
                 </span>
               </h4>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-app-muted">
                 {algo === 'merge'
                   ? 'Garis pemisah menandai titik tengah mid saat subarray dibelah atau digabungkan.'
                   : 'Emas menandai Pivot; Hijau menandai elemen yang sudah berada di posisi final.'}
@@ -331,7 +331,7 @@ export function RecursiveSortSimulator({ onInteract }: RecursiveSortSimulatorPro
                   setStepIdx((prev) => Math.min(prev + 1, steps.length - 1));
                 }}
                 disabled={stepIdx >= steps.length - 1}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 whitespace-nowrap"
+                className="inline-flex items-center gap-1 rounded-lg border border-app-border bg-app-surface px-3 py-1.5 text-xs font-semibold text-app-body hover:bg-app-hover disabled:opacity-40 whitespace-nowrap"
               >
                 <StepForward className="h-3.5 w-3.5" /> Langkah
               </button>
@@ -342,7 +342,7 @@ export function RecursiveSortSimulator({ onInteract }: RecursiveSortSimulatorPro
                   setStepIdx(0);
                   onInteract();
                 }}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-app-border bg-app-surface px-2.5 py-1.5 text-xs font-semibold text-app-body hover:bg-app-hover"
                 title="Reset"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
@@ -358,26 +358,26 @@ export function RecursiveSortSimulator({ onInteract }: RecursiveSortSimulatorPro
               const isLocked = current.locked.includes(idx);
               const isHighlight = current.highlight.includes(idx);
 
-              let cls = 'border-slate-200 bg-slate-50 text-slate-400';
+              let cls = 'border-app-border bg-app-elevated text-slate-400';
               let tag = '';
               if (isPivot) {
-                cls = 'border-amber-500 bg-amber-500 text-white';
+                cls = 'border-amber-500 bg-app-accent-soft0 text-white';
                 tag = 'PIVOT';
               } else if (isLocked) {
                 cls = 'border-emerald-600 bg-emerald-600 text-white';
                 tag = 'FINAL';
               } else if (isHighlight) {
-                cls = 'border-[#1D4ED8] bg-[#1D4ED8] text-white';
+                cls = 'border-app-brand bg-[#1D4ED8] text-white';
                 tag = algo === 'merge' ? 'MERGE' : 'SWAP';
               } else if (inRange) {
-                cls = 'border-blue-300 bg-blue-50 text-[#1E3A5F]';
+                cls = 'border-blue-300 bg-app-elevated text-app-brand';
                 tag = 'AKTIF';
               }
 
               return (
                 <div key={idx} className="flex items-center gap-2">
                   <div className="flex flex-col items-center gap-1">
-                    <span className="h-4 text-[10px] font-bold text-slate-500">{tag}</span>
+                    <span className="h-4 text-[10px] font-bold text-app-muted">{tag}</span>
                     <div
                       className={`flex h-14 w-14 items-center justify-center rounded-xl border-2 font-mono text-base font-bold transition-all duration-300 tabular-nums ${cls}`}
                     >
@@ -387,7 +387,7 @@ export function RecursiveSortSimulator({ onInteract }: RecursiveSortSimulatorPro
                   </div>
                   {algo === 'merge' && current.mid === idx && (
                     <div
-                      className="mx-1 h-16 w-0.5 rounded-full bg-amber-500"
+                      className="mx-1 h-16 w-0.5 rounded-full bg-app-accent-soft0"
                       title={`Batas mid = ${idx}`}
                     />
                   )}
@@ -397,8 +397,8 @@ export function RecursiveSortSimulator({ onInteract }: RecursiveSortSimulatorPro
           </div>
         </div>
 
-        <div className="mt-8 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-700">
-          <span className="font-bold text-[#1E3A5F]">Log Rekursi: </span>
+        <div className="mt-8 rounded-lg border border-app-border bg-app-elevated px-4 py-3 text-xs leading-relaxed text-app-body">
+          <span className="font-bold text-app-brand">Log Rekursi: </span>
           {current.message}
         </div>
       </div>

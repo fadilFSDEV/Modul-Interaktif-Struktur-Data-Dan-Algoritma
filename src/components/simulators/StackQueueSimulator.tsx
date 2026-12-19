@@ -110,14 +110,14 @@ export function StackQueueSimulator({ onInteract }: SimulatorProps) {
       {/* Two-Column Interactive Visualizers */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Queue (FIFO) Stage */}
-        <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-xl p-6 flex flex-col justify-between gap-5">
+        <div className="lg:col-span-7 bg-app-surface border border-app-border rounded-xl p-6 flex flex-col justify-between gap-5">
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h3 className="text-lg font-bold text-[#0F172A]">Queue — Antrean FIFO</h3>
-                <p className="text-xs text-[#475569]">
+                <h3 className="text-lg font-bold text-app-ink">Queue — Antrean FIFO</h3>
+                <p className="text-xs text-app-muted">
                   Masuk dari REAR (kanan) · Keluar dari FRONT (kiri) · Ukuran:{' '}
-                  <strong className="font-mono text-[#0F172A] tabular-nums">{queue.length}</strong>
+                  <strong className="font-mono text-app-ink tabular-nums">{queue.length}</strong>
                 </p>
               </div>
               <button
@@ -131,21 +131,21 @@ export function StackQueueSimulator({ onInteract }: SimulatorProps) {
                       : 'Queue.peek() → null (Queue kosong).'
                   );
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-medium text-[#1E3A5F] hover:bg-[#F8FAFC] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-app-border text-xs font-medium text-app-brand hover:bg-app-hover cursor-pointer"
               >
                 <Eye className="w-3.5 h-3.5" /> peek()
               </button>
             </div>
 
             {/* Visual Queue Pipe */}
-            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-5 overflow-x-auto">
+            <div className="bg-app-elevated border border-app-border rounded-lg p-5 overflow-x-auto">
               <div className="flex items-center justify-between text-[11px] font-mono font-bold mb-2">
-                <span className="text-[#D97706]">← DEQUEUE (FRONT / HEAD)</span>
-                <span className="text-[#1D4ED8]">ENQUEUE (REAR / TAIL) ←</span>
+                <span className="text-app-accent">← DEQUEUE (FRONT / HEAD)</span>
+                <span className="text-app-brand">ENQUEUE (REAR / TAIL) ←</span>
               </div>
 
               {queue.length === 0 ? (
-                <div className="py-6 text-center font-mono text-sm text-[#64748B]">
+                <div className="py-6 text-center font-mono text-sm text-app-muted">
                   [ Antrean Kosong — isEmpty() == true ]
                 </div>
               ) : (
@@ -159,15 +159,15 @@ export function StackQueueSimulator({ onInteract }: SimulatorProps) {
                           className={`px-4 py-3 rounded-lg border-2 font-mono text-sm font-semibold transition-all duration-200 ${
                             isFront
                               ? peekedQueue
-                                ? 'border-[#D97706] bg-amber-50 text-[#0F172A] ring-2 ring-amber-200'
-                                : 'border-[#D97706] bg-white text-[#0F172A]'
+                                ? 'border-[#D97706] bg-app-accent-soft text-app-ink ring-2 ring-amber-200'
+                                : 'border-[#D97706] bg-app-surface text-app-ink'
                               : isRear
-                                ? 'border-[#1D4ED8] bg-blue-50/40 text-[#0F172A]'
-                                : 'border-[#1E3A5F] bg-white text-[#0F172A]'
+                                ? 'border-app-brand bg-app-elevated/40 text-app-ink'
+                                : 'border-app-brand bg-app-surface text-app-ink'
                           }`}
                         >
                           <div>{person}</div>
-                          <div className="text-[10px] font-normal text-[#475569] mt-0.5">
+                          <div className="text-[10px] font-normal text-app-muted mt-0.5">
                             {isFront && isRear
                               ? 'FRONT & REAR'
                               : isFront
@@ -189,20 +189,20 @@ export function StackQueueSimulator({ onInteract }: SimulatorProps) {
           </div>
 
           {/* Queue Controls */}
-          <div className="space-y-3 pt-3 border-t border-[#E2E8F0]">
+          <div className="space-y-3 pt-3 border-t border-app-border">
             <div className="flex gap-2">
               <input
                 type="text"
                 value={customerInput}
                 onChange={(e) => setCustomerInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleEnqueue()}
-                className="flex-1 px-3 py-2 rounded-lg border border-[#E2E8F0] font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                className="flex-1 px-3 py-2 rounded-lg border border-app-border font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
                 placeholder="Nama pelanggan..."
               />
               <button
                 type="button"
                 onClick={handleEnqueue}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1E3A5F] hover:bg-[#162C49] text-white text-xs font-medium whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-app-primary hover:bg-app-primary-hover text-white text-xs font-medium whitespace-nowrap cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" /> Enqueue (add)
               </button>
@@ -211,7 +211,7 @@ export function StackQueueSimulator({ onInteract }: SimulatorProps) {
               <button
                 type="button"
                 onClick={handleDequeueOnly}
-                className="py-2.5 px-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-[#0F172A] text-xs font-medium cursor-pointer"
+                className="py-2.5 px-3 rounded-lg border border-app-border bg-app-elevated hover:bg-app-surface text-app-ink text-xs font-medium cursor-pointer"
               >
                 Dequeue (poll)
               </button>
@@ -227,14 +227,14 @@ export function StackQueueSimulator({ onInteract }: SimulatorProps) {
         </div>
 
         {/* Stack (LIFO) Stage */}
-        <div className="lg:col-span-5 bg-white border border-[#E2E8F0] rounded-xl p-6 flex flex-col justify-between gap-5">
+        <div className="lg:col-span-5 bg-app-surface border border-app-border rounded-xl p-6 flex flex-col justify-between gap-5">
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <h3 className="text-lg font-bold text-[#0F172A]">Stack — Riwayat LIFO</h3>
-                <p className="text-xs text-[#475569] tabular-nums">
-                  top = <strong className="font-mono text-[#0F172A]">{stack.length - 1}</strong> ·
-                  Kapasitas: <strong className="font-mono text-[#0F172A]">{stack.length}/{MAX_STACK_CAP}</strong>
+                <h3 className="text-lg font-bold text-app-ink">Stack — Riwayat LIFO</h3>
+                <p className="text-xs text-app-muted tabular-nums">
+                  top = <strong className="font-mono text-app-ink">{stack.length - 1}</strong> ·
+                  Kapasitas: <strong className="font-mono text-app-ink">{stack.length}/{MAX_STACK_CAP}</strong>
                 </p>
               </div>
               <button
@@ -248,16 +248,16 @@ export function StackQueueSimulator({ onInteract }: SimulatorProps) {
                       : 'Stack kosong! Memanggil peek() pada Stack kosong melempar EmptyStackException.'
                   );
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-medium text-[#1E3A5F] hover:bg-[#F8FAFC] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-app-border text-xs font-medium text-app-brand hover:bg-app-hover cursor-pointer"
               >
                 <Eye className="w-3.5 h-3.5" /> peek()
               </button>
             </div>
 
             {/* Vertical Stack Container */}
-            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-4 min-h-[220px] flex flex-col justify-end gap-2">
+            <div className="bg-app-elevated border border-app-border rounded-lg p-4 min-h-[220px] flex flex-col justify-end gap-2">
               {stack.length === 0 ? (
-                <div className="text-center my-auto font-mono text-sm text-[#64748B]">
+                <div className="text-center my-auto font-mono text-sm text-app-muted">
                   Stack Kosong (top = -1)
                 </div>
               ) : (
@@ -270,13 +270,13 @@ export function StackQueueSimulator({ onInteract }: SimulatorProps) {
                       className={`px-4 py-2.5 rounded-lg border-2 flex items-center justify-between font-mono text-xs font-semibold transition-all duration-200 ${
                         isTop
                           ? peekedStack
-                            ? 'border-[#D97706] bg-amber-50 text-[#0F172A] ring-2 ring-amber-200'
-                            : 'border-[#1E3A5F] bg-[#1E3A5F] text-white'
-                          : 'border-[#CBD5E1] bg-white text-[#0F172A]'
+                            ? 'border-[#D97706] bg-app-accent-soft text-app-ink ring-2 ring-amber-200'
+                            : 'border-app-brand bg-app-primary text-white'
+                          : 'border-app-border-strong bg-app-surface text-app-ink'
                       }`}
                     >
                       <span>{item}</span>
-                      <span className={isTop && !peekedStack ? 'text-amber-300' : 'text-[#64748B]'}>
+                      <span className={isTop && !peekedStack ? 'text-amber-300' : 'text-app-muted'}>
                         {isTop ? `TOP [${actualIdx}]` : `[${actualIdx}]`}
                       </span>
                     </div>
@@ -287,20 +287,20 @@ export function StackQueueSimulator({ onInteract }: SimulatorProps) {
           </div>
 
           {/* Stack Controls */}
-          <div className="space-y-3 pt-3 border-t border-[#E2E8F0]">
+          <div className="space-y-3 pt-3 border-t border-app-border">
             <div className="flex gap-2">
               <input
                 type="text"
                 value={stackInput}
                 onChange={(e) => setStackInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handlePushStack()}
-                className="flex-1 px-3 py-2 rounded-lg border border-[#E2E8F0] font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                className="flex-1 px-3 py-2 rounded-lg border border-app-border font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
                 placeholder="ID transaksi..."
               />
               <button
                 type="button"
                 onClick={handlePushStack}
-                className="px-4 py-2 rounded-lg bg-[#1E3A5F] hover:bg-[#162C49] text-white text-xs font-medium whitespace-nowrap cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-app-primary hover:bg-app-primary-hover text-white text-xs font-medium whitespace-nowrap cursor-pointer"
               >
                 push()
               </button>
@@ -309,14 +309,14 @@ export function StackQueueSimulator({ onInteract }: SimulatorProps) {
               <button
                 type="button"
                 onClick={handleUndoPop}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-800 text-xs font-medium cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-app-danger-border bg-app-danger-soft hover:bg-red-100 text-app-danger text-xs font-medium cursor-pointer"
               >
                 <Undo2 className="w-3.5 h-3.5" /> Undo / pop()
               </button>
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] text-xs font-medium cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-app-border text-app-muted hover:text-app-ink text-xs font-medium cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> Reset
               </button>
@@ -326,9 +326,9 @@ export function StackQueueSimulator({ onInteract }: SimulatorProps) {
       </div>
 
       {/* Shared Log */}
-      <div className="bg-white border border-[#E2E8F0] rounded-xl p-4 text-sm">
-        <span className="font-semibold text-[#1E3A5F] mr-2">Status Operasi:</span>
-        <span className="text-[#334155]">{log}</span>
+      <div className="bg-app-surface border border-app-border rounded-xl p-4 text-sm">
+        <span className="font-semibold text-app-brand mr-2">Status Operasi:</span>
+        <span className="text-app-body">{log}</span>
       </div>
     </div>
   );

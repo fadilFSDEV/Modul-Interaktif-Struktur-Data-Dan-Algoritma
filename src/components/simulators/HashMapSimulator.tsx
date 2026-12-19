@@ -248,18 +248,18 @@ export function HashMapSimulator({ onInteract }: SimulatorProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Left Interactive Hash Table */}
-      <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-xl p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+      <div className="lg:col-span-7 bg-app-surface border border-app-border rounded-xl p-6 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-app-border">
           <div>
-            <h3 className="text-lg font-bold text-[#0F172A]">
+            <h3 className="text-lg font-bold text-app-ink">
               Hash Table (Ukuran = {TABLE_SIZE} Bucket)
             </h3>
-            <p className="text-xs text-[#475569] tabular-nums">
-              size(): <strong className="font-mono text-[#0F172A]">{entries.length}</strong> ·
+            <p className="text-xs text-app-muted tabular-nums">
+              size(): <strong className="font-mono text-app-ink">{entries.length}</strong> ·
               Tabrakan (Collision):{' '}
               <strong
                 className={`font-mono ${
-                  tableView.collisionCount > 0 ? 'text-[#D97706]' : 'text-emerald-700'
+                  tableView.collisionCount > 0 ? 'text-app-accent' : 'text-app-success'
                 }`}
               >
                 {tableView.collisionCount}
@@ -267,7 +267,7 @@ export function HashMapSimulator({ onInteract }: SimulatorProps) {
             </p>
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-[#F1F5F9] rounded-lg border border-[#E2E8F0]">
+          <div className="flex items-center gap-1 p-1 bg-app-elevated rounded-lg border border-app-border">
             <button
               type="button"
               onClick={() => {
@@ -275,7 +275,7 @@ export function HashMapSimulator({ onInteract }: SimulatorProps) {
                 onInteract();
               }}
               className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${
-                strategy === 'chaining' ? 'bg-[#1E3A5F] text-white' : 'text-[#475569]'
+                strategy === 'chaining' ? 'bg-app-primary text-white' : 'text-app-muted'
               }`}
             >
               Separate Chaining
@@ -287,7 +287,7 @@ export function HashMapSimulator({ onInteract }: SimulatorProps) {
                 onInteract();
               }}
               className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${
-                strategy === 'linear-probing' ? 'bg-[#1E3A5F] text-white' : 'text-[#475569]'
+                strategy === 'linear-probing' ? 'bg-app-primary text-white' : 'text-app-muted'
               }`}
             >
               Linear Probing
@@ -300,19 +300,19 @@ export function HashMapSimulator({ onInteract }: SimulatorProps) {
           <div
             className={`rounded-lg p-3.5 border flex items-start gap-3 text-sm ${
               activeHashInfo.collision
-                ? 'bg-amber-50 border-amber-200 text-amber-950'
-                : 'bg-blue-50/60 border-blue-200 text-[#0F172A]'
+                ? 'bg-app-accent-soft border-app-accent/45 text-amber-950'
+                : 'bg-app-elevated/60 border-app-brand/40 text-app-ink'
             }`}
           >
             {activeHashInfo.collision ? (
-              <AlertTriangle className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+              <AlertTriangle className="w-4 h-4 text-app-accent shrink-0 mt-0.5" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 text-[#1D4ED8] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-app-brand shrink-0 mt-0.5" />
             )}
             <div className="space-y-1">
-              <div className="font-mono text-xs text-[#475569]">
+              <div className="font-mono text-xs text-app-muted">
                 hash("{activeHashInfo.key}") = {activeHashInfo.sum} → {activeHashInfo.sum} % {TABLE_SIZE} ={' '}
-                <strong className="text-[#1E3A5F]">Index {activeHashInfo.homeIndex}</strong>
+                <strong className="text-app-brand">Index {activeHashInfo.homeIndex}</strong>
               </div>
               <p className="text-xs font-medium">{activeHashInfo.message}</p>
             </div>
@@ -330,13 +330,13 @@ export function HashMapSimulator({ onInteract }: SimulatorProps) {
                 key={idx}
                 className={`flex items-center gap-3 p-2.5 rounded-lg border transition-colors ${
                   isTarget
-                    ? 'border-[#1D4ED8] bg-blue-50/40'
+                    ? 'border-app-brand bg-app-elevated/40'
                     : isHome && activeHashInfo?.collision
-                      ? 'border-[#D97706] bg-amber-50/40'
-                      : 'border-[#E2E8F0] bg-[#F8FAFC]'
+                      ? 'border-[#D97706] bg-app-accent-soft/40'
+                      : 'border-app-border bg-app-elevated'
                 }`}
               >
-                <div className="w-16 shrink-0 font-mono text-xs font-bold text-[#1E3A5F] text-center py-1.5 rounded bg-white border border-[#E2E8F0] tabular-nums">
+                <div className="w-16 shrink-0 font-mono text-xs font-bold text-app-brand text-center py-1.5 rounded bg-app-surface border border-app-border tabular-nums">
                   Slot {idx}
                 </div>
 
@@ -348,34 +348,34 @@ export function HashMapSimulator({ onInteract }: SimulatorProps) {
                       <div className="flex items-center gap-2 min-w-max">
                         {tableView.buckets[idx].map((entry, nodeIdx, bucketItems) => (
                           <div key={entry.key} className="flex items-center gap-2">
-                            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-[#1E3A5F] bg-white font-mono text-xs">
-                              <span className="font-bold text-[#1D4ED8]">{entry.key}</span>
+                            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-app-brand bg-app-surface font-mono text-xs">
+                              <span className="font-bold text-app-brand">{entry.key}</span>
                               <span className="text-[#94A3B8]">→</span>
-                              <span className="text-[#0F172A]">{entry.value}</span>
+                              <span className="text-app-ink">{entry.value}</span>
                               <button
                                 type="button"
                                 onClick={() => handleRemove(entry.key)}
-                                className="text-red-500 hover:text-red-700 ml-1 cursor-pointer"
+                                className="text-red-500 hover:text-app-danger ml-1 cursor-pointer"
                                 title={`Hapus ${entry.key}`}
                               >
                                 <Trash2 className="w-3 h-3" />
                               </button>
                             </div>
                             {nodeIdx < bucketItems.length - 1 && (
-                              <ArrowRight className="w-3.5 h-3.5 text-[#D97706]" />
+                              <ArrowRight className="w-3.5 h-3.5 text-app-accent" />
                             )}
                           </div>
                         ))}
                       </div>
                     )
                   ) : tableView.slots && tableView.slots[idx] ? (
-                    <div className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-md border border-[#1E3A5F] bg-white font-mono text-xs">
+                    <div className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-md border border-app-brand bg-app-surface font-mono text-xs">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-[#1D4ED8]">{tableView.slots[idx]!.key}</span>
+                        <span className="font-bold text-app-brand">{tableView.slots[idx]!.key}</span>
                         <span className="text-[#94A3B8]">→</span>
-                        <span className="text-[#0F172A]">{tableView.slots[idx]!.value}</span>
+                        <span className="text-app-ink">{tableView.slots[idx]!.value}</span>
                         {computeSimpleHash(tableView.slots[idx]!.key).index !== idx && (
-                          <span className="text-[10px] font-sans font-semibold text-[#D97706]">
+                          <span className="text-[10px] font-sans font-semibold text-app-accent">
                             (Probed dari Slot {computeSimpleHash(tableView.slots[idx]!.key).index})
                           </span>
                         )}
@@ -383,7 +383,7 @@ export function HashMapSimulator({ onInteract }: SimulatorProps) {
                       <button
                         type="button"
                         onClick={() => handleRemove(tableView.slots![idx]!.key)}
-                        className="text-red-500 hover:text-red-700 cursor-pointer"
+                        className="text-red-500 hover:text-app-danger cursor-pointer"
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
@@ -399,27 +399,27 @@ export function HashMapSimulator({ onInteract }: SimulatorProps) {
       </div>
 
       {/* Right Control Deck */}
-      <div className="lg:col-span-5 bg-white border border-[#E2E8F0] rounded-xl p-6 space-y-5">
+      <div className="lg:col-span-5 bg-app-surface border border-app-border rounded-xl p-6 space-y-5">
         <div className="space-y-3">
-          <div className="text-sm font-bold text-[#0F172A]">Operasi HashMap&lt;String, String&gt;</div>
+          <div className="text-sm font-bold text-app-ink">Operasi HashMap&lt;String, String&gt;</div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#475569] mb-1">Key (Kode)</label>
+              <label className="block text-xs font-semibold text-app-muted mb-1">Key (Kode)</label>
               <input
                 type="text"
                 value={keyInput}
                 onChange={(e) => setKeyInput(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                className="w-full px-3 py-2 rounded-lg border border-app-border font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
                 placeholder="KA008"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#475569] mb-1">Value (Nama)</label>
+              <label className="block text-xs font-semibold text-app-muted mb-1">Value (Nama)</label>
               <input
                 type="text"
                 value={valInput}
                 onChange={(e) => setValInput(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+                className="w-full px-3 py-2 rounded-lg border border-app-border font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
                 placeholder="Dewi"
               />
             </div>
@@ -429,28 +429,28 @@ export function HashMapSimulator({ onInteract }: SimulatorProps) {
             <button
               type="button"
               onClick={handlePut}
-              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-[#1E3A5F] hover:bg-[#162C49] text-white text-xs font-medium cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-app-primary hover:bg-app-primary-hover text-white text-xs font-medium cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" /> put(key, val)
             </button>
             <button
               type="button"
               onClick={handleGet}
-              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-[#0F172A] text-xs font-medium cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-app-border bg-app-elevated hover:bg-app-surface text-app-ink text-xs font-medium cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" /> get(key)
             </button>
             <button
               type="button"
               onClick={handleReplace}
-              className="py-2.5 px-3 rounded-lg border border-[#E2E8F0] text-[#334155] hover:bg-[#F8FAFC] text-xs font-medium cursor-pointer"
+              className="py-2.5 px-3 rounded-lg border border-app-border text-app-body hover:bg-app-hover text-xs font-medium cursor-pointer"
             >
               replace(key, val)
             </button>
             <button
               type="button"
               onClick={() => handleRemove()}
-              className="py-2.5 px-3 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-800 text-xs font-medium cursor-pointer"
+              className="py-2.5 px-3 rounded-lg border border-app-danger-border bg-app-danger-soft hover:bg-red-100 text-app-danger text-xs font-medium cursor-pointer"
             >
               remove(key)
             </button>
@@ -466,9 +466,9 @@ export function HashMapSimulator({ onInteract }: SimulatorProps) {
         </div>
 
         {/* Live entrySet() output */}
-        <div className="pt-4 border-t border-[#E2E8F0] space-y-2">
+        <div className="pt-4 border-t border-app-border space-y-2">
           <div className="flex items-center justify-between">
-            <div className="text-xs font-bold text-[#0F172A]">Hasil Iterasi entrySet()</div>
+            <div className="text-xs font-bold text-app-ink">Hasil Iterasi entrySet()</div>
             <button
               type="button"
               onClick={() => {
@@ -477,7 +477,7 @@ export function HashMapSimulator({ onInteract }: SimulatorProps) {
                 setKeyInput('KA008');
                 setValInput('Dewi');
               }}
-              className="inline-flex items-center gap-1 text-xs text-[#475569] hover:text-[#0F172A] cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs text-app-muted hover:text-app-ink cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" /> Reset
             </button>

@@ -271,9 +271,9 @@ export function InsertionShellSimulator({ onInteract }: InsertionShellSimulatorP
 
   return (
     <div className="grid gap-5 lg:grid-cols-12">
-      <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-4 lg:col-span-4">
+      <div className="space-y-4 rounded-xl border border-app-border bg-app-elevated p-4 lg:col-span-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Algoritma</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-app-muted">Algoritma</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -281,7 +281,7 @@ export function InsertionShellSimulator({ onInteract }: InsertionShellSimulatorP
               className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
                 algo === 'insertion'
                   ? 'bg-[#1D4ED8] text-white'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                  : 'border border-app-border bg-app-surface text-app-body hover:bg-app-hover'
               }`}
             >
               Insertion Sort
@@ -292,7 +292,7 @@ export function InsertionShellSimulator({ onInteract }: InsertionShellSimulatorP
               className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
                 algo === 'shell'
                   ? 'bg-[#1D4ED8] text-white'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                  : 'border border-app-border bg-app-surface text-app-body hover:bg-app-hover'
               }`}
             >
               Shell Sort
@@ -301,26 +301,26 @@ export function InsertionShellSimulator({ onInteract }: InsertionShellSimulatorP
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Arah Urutan</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-app-muted">Arah Urutan</p>
           <button
             type="button"
             onClick={() => resetWith(algo, order === 'asc' ? 'desc' : 'asc', baseArray)}
-            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-app-border bg-app-surface px-3 py-2 text-xs font-semibold text-app-body hover:bg-app-hover"
           >
-            <ArrowDownUp className="h-3.5 w-3.5 text-[#1D4ED8]" />
+            <ArrowDownUp className="h-3.5 w-3.5 text-app-brand" />
             {order === 'asc' ? 'Ascending' : 'Descending'}
           </button>
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Preset Data</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-app-muted">Preset Data</p>
           <div className="mt-2 flex flex-col gap-1.5">
             {PRESETS.map((p) => (
               <button
                 key={p.label}
                 type="button"
                 onClick={() => resetWith(algo, order, p.data)}
-                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-left text-xs font-medium text-slate-700 hover:border-blue-300 hover:text-[#1D4ED8]"
+                className="rounded-lg border border-app-border bg-app-surface px-3 py-1.5 text-left text-xs font-medium text-app-body hover:border-blue-300 hover:text-app-brand"
               >
                 {p.label}
               </button>
@@ -328,39 +328,39 @@ export function InsertionShellSimulator({ onInteract }: InsertionShellSimulatorP
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 border-t border-slate-200 pt-3">
-          <div className="rounded-lg border border-slate-200 bg-white p-2 text-center">
-            <div className="text-[11px] text-slate-500">Gap</div>
-            <div className="font-mono text-base font-bold text-[#1E3A5F] tabular-nums">
+        <div className="grid grid-cols-3 gap-2 border-t border-app-border pt-3">
+          <div className="rounded-lg border border-app-border bg-app-surface p-2 text-center">
+            <div className="text-[11px] text-app-muted">Gap</div>
+            <div className="font-mono text-base font-bold text-app-brand tabular-nums">
               {current.gap}
             </div>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-2 text-center">
-            <div className="text-[11px] text-slate-500">Banding</div>
-            <div className="font-mono text-base font-bold text-[#1D4ED8] tabular-nums">
+          <div className="rounded-lg border border-app-border bg-app-surface p-2 text-center">
+            <div className="text-[11px] text-app-muted">Banding</div>
+            <div className="font-mono text-base font-bold text-app-brand tabular-nums">
               {current.comparisons}
             </div>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-2 text-center">
-            <div className="text-[11px] text-slate-500">Shift</div>
-            <div className="font-mono text-base font-bold text-[#D97706] tabular-nums">
+          <div className="rounded-lg border border-app-border bg-app-surface p-2 text-center">
+            <div className="text-[11px] text-app-muted">Shift</div>
+            <div className="font-mono text-base font-bold text-app-accent tabular-nums">
               {current.shifts}
             </div>
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 lg:col-span-8">
+      <div className="flex flex-col justify-between rounded-xl border border-app-border bg-app-surface p-5 lg:col-span-8">
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-app-border pb-4">
             <div>
-              <h4 className="text-sm font-bold text-[#1E3A5F]">
+              <h4 className="text-sm font-bold text-app-brand">
                 {algo === 'insertion' ? 'Insertion Sort (Key & Shift)' : `Shell Sort (Gap = ${current.gap})`} · Langkah{' '}
                 <span className="tabular-nums">
                   {stepIdx}/{steps.length - 1}
                 </span>
               </h4>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-app-muted">
                 {current.keyValue !== null ? (
                   <>
                     Variabel <span className="font-mono font-bold text-amber-700">key/temp = {current.keyValue}</span> sedang disisipkan
@@ -391,7 +391,7 @@ export function InsertionShellSimulator({ onInteract }: InsertionShellSimulatorP
                   setStepIdx((prev) => Math.min(prev + 1, steps.length - 1));
                 }}
                 disabled={stepIdx >= steps.length - 1}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 whitespace-nowrap"
+                className="inline-flex items-center gap-1 rounded-lg border border-app-border bg-app-surface px-3 py-1.5 text-xs font-semibold text-app-body hover:bg-app-hover disabled:opacity-40 whitespace-nowrap"
               >
                 <StepForward className="h-3.5 w-3.5" /> Langkah
               </button>
@@ -402,7 +402,7 @@ export function InsertionShellSimulator({ onInteract }: InsertionShellSimulatorP
                   setStepIdx(0);
                   onInteract();
                 }}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-app-border bg-app-surface px-2.5 py-1.5 text-xs font-semibold text-app-body hover:bg-app-hover"
                 title="Reset"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
@@ -411,15 +411,15 @@ export function InsertionShellSimulator({ onInteract }: InsertionShellSimulatorP
           </div>
 
           {/* Floating Key / Temp Indicator */}
-          <div className="mt-5 flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs">
-            <span className="font-semibold text-slate-600">
+          <div className="mt-5 flex items-center justify-between rounded-lg border border-app-border bg-app-elevated px-4 py-2.5 text-xs">
+            <span className="font-semibold text-app-body">
               Buffer {algo === 'insertion' ? 'key' : 'temp'} saat ini:
             </span>
             <span
               className={`rounded-md px-2.5 py-1 font-mono font-bold tabular-nums ${
                 current.keyValue !== null
-                  ? 'bg-amber-500 text-white'
-                  : 'bg-slate-200 text-slate-500'
+                  ? 'bg-app-accent-soft0 text-white'
+                  : 'bg-slate-200 text-app-muted'
               }`}
             >
               {current.keyValue !== null ? current.keyValue : 'kosong'}
@@ -434,25 +434,25 @@ export function InsertionShellSimulator({ onInteract }: InsertionShellSimulatorP
               const isActive = current.activeIndices.includes(idx);
               const isSortedPrefix = idx <= current.sortedPrefixEnd;
 
-              let cellClass = 'border-slate-200 bg-slate-50 text-slate-800';
+              let cellClass = 'border-app-border bg-app-elevated text-app-ink';
               let tag = '';
               if (isShifted) {
-                cellClass = 'border-amber-500 bg-amber-500 text-white';
+                cellClass = 'border-amber-500 bg-app-accent-soft0 text-white';
                 tag = 'SHIFT';
               } else if (isKeyTarget && current.keyValue !== null) {
-                cellClass = 'border-amber-400 bg-amber-50 text-amber-900 border-dashed';
+                cellClass = 'border-amber-400 bg-app-accent-soft text-app-accent border-dashed';
                 tag = 'SLOT';
               } else if (isActive) {
-                cellClass = 'border-[#1D4ED8] bg-[#1D4ED8] text-white';
+                cellClass = 'border-app-brand bg-[#1D4ED8] text-white';
                 tag = algo === 'shell' ? `GAP ${current.gap}` : 'CEK';
               } else if (isSortedPrefix) {
-                cellClass = 'border-emerald-300 bg-emerald-50 text-emerald-900';
+                cellClass = 'border-emerald-300 bg-app-success-soft text-app-success';
                 tag = 'URUT';
               }
 
               return (
                 <div key={idx} className="flex flex-col items-center gap-1">
-                  <span className="h-4 text-[10px] font-bold text-slate-500">{tag}</span>
+                  <span className="h-4 text-[10px] font-bold text-app-muted">{tag}</span>
                   <div
                     className={`flex h-14 w-14 items-center justify-center rounded-xl border-2 font-mono text-base font-bold transition-all duration-300 tabular-nums ${cellClass}`}
                   >
@@ -465,8 +465,8 @@ export function InsertionShellSimulator({ onInteract }: InsertionShellSimulatorP
           </div>
         </div>
 
-        <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-700">
-          <span className="font-bold text-[#1E3A5F]">Penjelasan Langkah: </span>
+        <div className="mt-6 rounded-lg border border-app-border bg-app-elevated px-4 py-3 text-xs leading-relaxed text-app-body">
+          <span className="font-bold text-app-brand">Penjelasan Langkah: </span>
           {current.message}
         </div>
       </div>

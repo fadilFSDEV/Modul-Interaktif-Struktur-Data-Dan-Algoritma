@@ -366,7 +366,7 @@ export default function SearchSimulator({ onInteract }: SearchSimulatorProps) {
     <div className="space-y-5">
       {/* Algorithm Switcher & Preset Row */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
+        <div className="inline-flex rounded-xl border border-app-border bg-app-elevated p-1">
           {(
             [
               { id: 'linear', label: 'Linear Search' },
@@ -380,8 +380,8 @@ export default function SearchSimulator({ onInteract }: SearchSimulatorProps) {
               onClick={() => handleSelectAlgo(item.id)}
               className={`rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
                 algo === item.id
-                  ? 'bg-[#1E3A5F] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-app-primary text-white shadow-sm'
+                  : 'text-app-body hover:text-app-ink'
               }`}
             >
               {item.label}
@@ -390,14 +390,14 @@ export default function SearchSimulator({ onInteract }: SearchSimulatorProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
-            <Search className="h-3.5 w-3.5 text-[#1D4ED8]" />
+          <label className="flex items-center gap-2 rounded-xl border border-app-border bg-app-surface px-3 py-1.5 text-xs font-medium text-app-body">
+            <Search className="h-3.5 w-3.5 text-app-brand" />
             <span>Target:</span>
             <input
               type="number"
               value={targetInput}
               onChange={(e) => handleTargetChange(e.target.value)}
-              className="w-20 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-xs font-semibold text-slate-900 tabular-nums focus:border-[#1D4ED8] focus:outline-none"
+              className="w-20 rounded-md border border-app-border bg-app-elevated px-2 py-1 font-mono text-xs font-semibold text-app-ink tabular-nums focus:border-app-brand focus:outline-none"
             />
           </label>
           <button
@@ -412,7 +412,7 @@ export default function SearchSimulator({ onInteract }: SearchSimulatorProps) {
             type="button"
             onClick={handleStepForward}
             disabled={stepIdx >= steps.length - 1}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 whitespace-nowrap hover:bg-slate-50 disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-app-border bg-app-surface px-3 py-2 text-xs font-semibold text-app-body whitespace-nowrap hover:bg-app-hover disabled:opacity-40"
           >
             <SkipForward className="h-3.5 w-3.5" />
             Langkah
@@ -420,7 +420,7 @@ export default function SearchSimulator({ onInteract }: SearchSimulatorProps) {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 whitespace-nowrap hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-app-border bg-app-surface px-3 py-2 text-xs font-semibold text-app-body whitespace-nowrap hover:bg-app-hover"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset
@@ -430,7 +430,7 @@ export default function SearchSimulator({ onInteract }: SearchSimulatorProps) {
 
       {/* Presets */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold text-slate-500">Dataset Preset:</span>
+        <span className="text-xs font-semibold text-app-muted">Dataset Preset:</span>
         {PRESETS.map((p) => (
           <button
             key={p.id}
@@ -438,8 +438,8 @@ export default function SearchSimulator({ onInteract }: SearchSimulatorProps) {
             onClick={() => handleSelectPreset(p)}
             className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
               presetId === p.id
-                ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8]'
-                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                ? 'border-app-brand bg-app-elevated text-app-brand'
+                : 'border-app-border bg-app-surface text-app-body hover:bg-app-hover'
             }`}
           >
             {p.label}
@@ -448,22 +448,22 @@ export default function SearchSimulator({ onInteract }: SearchSimulatorProps) {
       </div>
 
       {!preset.sorted && algo !== 'linear' && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
+        <div className="rounded-xl border border-app-accent/45 bg-app-accent-soft px-4 py-2.5 text-xs text-app-accent">
           Dataset preset asli bersifat acak. Karena <strong>{algo === 'binary' ? 'Binary Search' : 'Interpolation Search'}</strong> mewajibkan array terurut, simulator otomatis mengurutkan array secara menaik terlebih dahulu.
         </div>
       )}
 
       {/* Array Visualization */}
-      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+      <div className="rounded-2xl border border-app-border bg-app-elevated p-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-app-body">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-semibold text-slate-800">
+            <span className="font-semibold text-app-ink">
               Langkah <span className="tabular-nums">{stepIdx + 1}</span> / <span className="tabular-nums">{steps.length}</span>
             </span>
             <span className="text-slate-300">·</span>
             <span>
               Total Perbandingan:{' '}
-              <strong className="font-mono text-[#1E3A5F] tabular-nums">{currentStep.comparisons}</strong>
+              <strong className="font-mono text-app-brand tabular-nums">{currentStep.comparisons}</strong>
             </span>
             {algo !== 'linear' && (
               <>
@@ -474,7 +474,7 @@ export default function SearchSimulator({ onInteract }: SearchSimulatorProps) {
               </>
             )}
           </div>
-          <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-500">
+          <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-app-muted">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-sm bg-[#1D4ED8]" /> Probe / Mid
             </span>
@@ -495,13 +495,13 @@ export default function SearchSimulator({ onInteract }: SearchSimulatorProps) {
             const isLow = algo !== 'linear' && currentStep.low === idx && !currentStep.done;
             const isHigh = algo !== 'linear' && currentStep.high === idx && !currentStep.done;
 
-            let cardStyle = 'border-slate-200 bg-white text-slate-900';
+            let cardStyle = 'border-app-border bg-app-surface text-app-ink';
             if (isFound) {
               cardStyle = 'border-emerald-600 bg-emerald-600 text-white shadow-sm';
             } else if (isProbe) {
-              cardStyle = 'border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-sm';
+              cardStyle = 'border-app-brand bg-[#1D4ED8] text-white shadow-sm';
             } else if (isEliminated) {
-              cardStyle = 'border-slate-200 bg-slate-200/70 text-slate-400 line-through';
+              cardStyle = 'border-app-border bg-slate-200/70 text-slate-400 line-through';
             }
 
             return (
@@ -519,8 +519,8 @@ export default function SearchSimulator({ onInteract }: SearchSimulatorProps) {
                   <span className="font-mono text-sm font-bold tabular-nums">{val}</span>
                 </div>
                 <div className="mt-1 flex min-h-4 items-center gap-1 font-mono text-[10px] font-bold">
-                  {isLow && <span className="text-[#1D4ED8]">L</span>}
-                  {isProbe && <span className="text-[#D97706]">{algo === 'interpolation' ? 'POS' : algo === 'binary' ? 'MID' : 'i'}</span>}
+                  {isLow && <span className="text-app-brand">L</span>}
+                  {isProbe && <span className="text-app-accent">{algo === 'interpolation' ? 'POS' : algo === 'binary' ? 'MID' : 'i'}</span>}
                   {isHigh && <span className="text-rose-600">H</span>}
                 </div>
               </div>
@@ -531,11 +531,11 @@ export default function SearchSimulator({ onInteract }: SearchSimulatorProps) {
 
       {/* Live Formula Box & Narration */}
       <div className="grid gap-3 md:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-          <div className="text-xs font-semibold text-slate-500">Status Langkah Saat Ini</div>
-          <p className="mt-1 text-sm font-medium text-slate-800">{currentStep.message}</p>
+        <div className="rounded-xl border border-app-border bg-app-surface p-3.5">
+          <div className="text-xs font-semibold text-app-muted">Status Langkah Saat Ini</div>
+          <p className="mt-1 text-sm font-medium text-app-ink">{currentStep.message}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-slate-900 p-3.5 text-slate-100">
+        <div className="rounded-xl border border-app-border bg-slate-900 p-3.5 text-slate-100">
           <div className="text-xs font-semibold text-slate-400">
             {algo === 'interpolation'
               ? 'Substitusi Rumus Interpolasi'

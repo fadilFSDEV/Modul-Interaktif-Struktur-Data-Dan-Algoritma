@@ -252,9 +252,9 @@ export function IterativeSortSimulator({ onInteract }: IterativeSortSimulatorPro
   return (
     <div className="grid gap-5 lg:grid-cols-12">
       {/* Control Panel */}
-      <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-4 lg:col-span-4">
+      <div className="space-y-4 rounded-xl border border-app-border bg-app-elevated p-4 lg:col-span-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-wide text-app-muted">
             Pilih Algoritma
           </p>
           <div className="mt-2 grid grid-cols-2 gap-2">
@@ -264,7 +264,7 @@ export function IterativeSortSimulator({ onInteract }: IterativeSortSimulatorPro
               className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
                 algo === 'bubble'
                   ? 'bg-[#1D4ED8] text-white'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                  : 'border border-app-border bg-app-surface text-app-body hover:bg-app-hover'
               }`}
             >
               Bubble Sort
@@ -275,7 +275,7 @@ export function IterativeSortSimulator({ onInteract }: IterativeSortSimulatorPro
               className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
                 algo === 'selection'
                   ? 'bg-[#1D4ED8] text-white'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                  : 'border border-app-border bg-app-surface text-app-body hover:bg-app-hover'
               }`}
             >
               Selection Sort
@@ -284,21 +284,21 @@ export function IterativeSortSimulator({ onInteract }: IterativeSortSimulatorPro
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-wide text-app-muted">
             Arah Urutan
           </p>
           <button
             type="button"
             onClick={() => resetWith(algo, order === 'asc' ? 'desc' : 'asc', baseArray)}
-            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-app-border bg-app-surface px-3 py-2 text-xs font-semibold text-app-body hover:bg-app-hover"
           >
-            <ArrowDownUp className="h-3.5 w-3.5 text-[#1D4ED8]" />
+            <ArrowDownUp className="h-3.5 w-3.5 text-app-brand" />
             {order === 'asc' ? 'Ascending (Kecil → Besar)' : 'Descending (Besar → Kecil)'}
           </button>
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-wide text-app-muted">
             Dataset Preset
           </p>
           <div className="mt-2 flex flex-col gap-1.5">
@@ -307,7 +307,7 @@ export function IterativeSortSimulator({ onInteract }: IterativeSortSimulatorPro
                 key={preset.label}
                 type="button"
                 onClick={() => resetWith(algo, order, preset.data)}
-                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-left text-xs font-medium text-slate-700 hover:border-blue-300 hover:text-[#1D4ED8]"
+                className="rounded-lg border border-app-border bg-app-surface px-3 py-1.5 text-left text-xs font-medium text-app-body hover:border-blue-300 hover:text-app-brand"
               >
                 {preset.label}
               </button>
@@ -315,29 +315,29 @@ export function IterativeSortSimulator({ onInteract }: IterativeSortSimulatorPro
             <button
               type="button"
               onClick={handleRandomize}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-app-border bg-app-surface px-3 py-1.5 text-xs font-semibold text-app-body hover:bg-app-hover"
             >
               <Shuffle className="h-3.5 w-3.5" /> Acak 6 Angka Baru
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 border-t border-slate-200 pt-3">
-          <div className="rounded-lg bg-white p-2 text-center border border-slate-200">
-            <div className="text-[11px] text-slate-500">Pass</div>
-            <div className="font-mono text-base font-bold text-[#1E3A5F] tabular-nums">
+        <div className="grid grid-cols-3 gap-2 border-t border-app-border pt-3">
+          <div className="rounded-lg bg-app-surface p-2 text-center border border-app-border">
+            <div className="text-[11px] text-app-muted">Pass</div>
+            <div className="font-mono text-base font-bold text-app-brand tabular-nums">
               {current.pass}
             </div>
           </div>
-          <div className="rounded-lg bg-white p-2 text-center border border-slate-200">
-            <div className="text-[11px] text-slate-500">Banding</div>
-            <div className="font-mono text-base font-bold text-[#1D4ED8] tabular-nums">
+          <div className="rounded-lg bg-app-surface p-2 text-center border border-app-border">
+            <div className="text-[11px] text-app-muted">Banding</div>
+            <div className="font-mono text-base font-bold text-app-brand tabular-nums">
               {current.comparisons}
             </div>
           </div>
-          <div className="rounded-lg bg-white p-2 text-center border border-slate-200">
-            <div className="text-[11px] text-slate-500">Swap</div>
-            <div className="font-mono text-base font-bold text-[#D97706] tabular-nums">
+          <div className="rounded-lg bg-app-surface p-2 text-center border border-app-border">
+            <div className="text-[11px] text-app-muted">Swap</div>
+            <div className="font-mono text-base font-bold text-app-accent tabular-nums">
               {current.swaps}
             </div>
           </div>
@@ -345,17 +345,17 @@ export function IterativeSortSimulator({ onInteract }: IterativeSortSimulatorPro
       </div>
 
       {/* Interactive Stage */}
-      <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 lg:col-span-8">
+      <div className="flex flex-col justify-between rounded-xl border border-app-border bg-app-surface p-5 lg:col-span-8">
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-app-border">
             <div>
-              <h4 className="text-sm font-bold text-[#1E3A5F]">
+              <h4 className="text-sm font-bold text-app-brand">
                 {algo === 'bubble' ? 'Bubble Sort' : 'Selection Sort'} · Langkah{' '}
                 <span className="tabular-nums">
                   {stepIdx}/{steps.length - 1}
                 </span>
               </h4>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-app-muted">
                 Biru: dibandingkan · Emas: ditukar/kandidat · Hijau: terkunci terurut
               </p>
             </div>
@@ -380,7 +380,7 @@ export function IterativeSortSimulator({ onInteract }: IterativeSortSimulatorPro
                   setStepIdx((prev) => Math.min(prev + 1, steps.length - 1));
                 }}
                 disabled={stepIdx >= steps.length - 1}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 whitespace-nowrap"
+                className="inline-flex items-center gap-1 rounded-lg border border-app-border bg-app-surface px-3 py-1.5 text-xs font-semibold text-app-body hover:bg-app-hover disabled:opacity-40 whitespace-nowrap"
               >
                 <StepForward className="h-3.5 w-3.5" /> Langkah
               </button>
@@ -391,7 +391,7 @@ export function IterativeSortSimulator({ onInteract }: IterativeSortSimulatorPro
                   setStepIdx(0);
                   onInteract();
                 }}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-app-border bg-app-surface px-2.5 py-1.5 text-xs font-semibold text-app-body hover:bg-app-hover"
                 title="Reset"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
@@ -407,16 +407,16 @@ export function IterativeSortSimulator({ onInteract }: IterativeSortSimulatorPro
               const isSelected = current.selectedIdx === idx;
               const isSorted = current.sortedIndices.includes(idx);
 
-              let barStyle = 'bg-slate-200 text-slate-800 border-slate-300';
+              let barStyle = 'bg-slate-200 text-app-ink border-app-border-strong';
               let badge = '';
               if (isSwapping) {
-                barStyle = 'bg-amber-500 text-white border-amber-600';
+                barStyle = 'bg-app-accent-soft0 text-white border-amber-600';
                 badge = 'SWAP';
               } else if (isComparing) {
                 barStyle = 'bg-[#1D4ED8] text-white border-blue-800';
                 badge = 'CEK';
               } else if (isSelected) {
-                barStyle = 'bg-amber-100 text-amber-900 border-amber-400';
+                barStyle = 'bg-amber-100 text-app-accent border-amber-400';
                 badge = order === 'asc' ? 'MIN' : 'MAX';
               } else if (isSorted) {
                 barStyle = 'bg-emerald-600 text-white border-emerald-700';
@@ -427,7 +427,7 @@ export function IterativeSortSimulator({ onInteract }: IterativeSortSimulatorPro
 
               return (
                 <div key={idx} className="flex flex-1 max-w-[74px] flex-col items-center gap-1.5">
-                  <span className="h-4 text-[10px] font-bold tracking-wide text-slate-600">
+                  <span className="h-4 text-[10px] font-bold tracking-wide text-app-body">
                     {badge}
                   </span>
                   <div className="flex h-36 w-full items-end">
@@ -446,8 +446,8 @@ export function IterativeSortSimulator({ onInteract }: IterativeSortSimulatorPro
         </div>
 
         {/* Step explanation banner */}
-        <div className="mt-5 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-700">
-          <span className="font-bold text-[#1E3A5F]">Status: </span>
+        <div className="mt-5 rounded-lg border border-app-border bg-app-elevated px-4 py-3 text-xs leading-relaxed text-app-body">
+          <span className="font-bold text-app-brand">Status: </span>
           {current.message}
         </div>
       </div>

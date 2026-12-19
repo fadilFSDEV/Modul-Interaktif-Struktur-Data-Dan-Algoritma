@@ -292,14 +292,14 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
     <div className="space-y-6">
       {/* Preset & Mode Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#F1F5F9] rounded-lg border border-[#E2E8F0]">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-app-elevated rounded-lg border border-app-border">
           {(Object.keys(PRESETS) as PresetId[]).map((id) => (
             <button
               key={id}
               type="button"
               onClick={() => applyPreset(id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${
-                preset === id ? 'bg-white text-[#1E3A5F] shadow-xs' : 'text-[#475569]'
+                preset === id ? 'bg-app-surface text-app-brand shadow-xs' : 'text-app-muted'
               }`}
             >
               {PRESETS[id].label}
@@ -307,7 +307,7 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
           ))}
         </div>
 
-        <div className="flex items-center gap-4 text-xs text-[#334155]">
+        <div className="flex items-center gap-4 text-xs text-app-body">
           <label className="inline-flex items-center gap-1.5 cursor-pointer">
             <input
               type="checkbox"
@@ -318,7 +318,7 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
                 setIsPlaying(false);
                 onInteract();
               }}
-              className="rounded border-[#CBD5E1]"
+              className="rounded border-app-border-strong"
             />
             Graf Berarah (Digraf)
           </label>
@@ -330,7 +330,7 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
                 setWeighted(e.target.checked);
                 onInteract();
               }}
-              className="rounded border-[#CBD5E1]"
+              className="rounded border-app-border-strong"
             />
             Berbobot
           </label>
@@ -339,15 +339,15 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Graph Canvas + Traversal Player */}
-        <div className="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-xl p-6 space-y-5">
+        <div className="lg:col-span-7 bg-app-surface border border-app-border rounded-xl p-6 space-y-5">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-bold text-[#0F172A]">Visualisasi Graf G = (V, E)</h3>
-              <p className="text-xs text-[#475569] tabular-nums">
-                |V| = <strong className="font-mono text-[#0F172A]">{nodes.length}</strong> simpul ·
-                |E| = <strong className="font-mono text-[#0F172A]">{edges.length}</strong> sisi ·
+              <h3 className="text-lg font-bold text-app-ink">Visualisasi Graf G = (V, E)</h3>
+              <p className="text-xs text-app-muted tabular-nums">
+                |V| = <strong className="font-mono text-app-ink">{nodes.length}</strong> simpul ·
+                |E| = <strong className="font-mono text-app-ink">{edges.length}</strong> sisi ·
                 Total Derajat:{' '}
-                <strong className="font-mono text-[#1D4ED8]">
+                <strong className="font-mono text-app-brand">
                   {directed ? edges.length : edges.length * 2}
                 </strong>
               </p>
@@ -355,13 +355,13 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
             <button
               type="button"
               onClick={() => applyPreset(preset)}
-              className="inline-flex items-center gap-1 text-xs text-[#475569] hover:text-[#0F172A] cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs text-app-muted hover:text-app-ink cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" /> Reset Preset
             </button>
           </div>
 
-          <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg overflow-x-auto">
+          <div className="bg-app-elevated border border-app-border rounded-lg overflow-x-auto">
             <svg viewBox="0 0 580 310" className="w-full h-[300px] min-w-[460px]">
               <defs>
                 <marker
@@ -486,10 +486,10 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
           </div>
 
           {/* BFS / DFS Stepper Controls */}
-          <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-3">
+          <div className="rounded-lg border border-app-border bg-app-elevated p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1 p-1 bg-white rounded-lg border border-[#E2E8F0]">
+                <div className="flex items-center gap-1 p-1 bg-app-surface rounded-lg border border-app-border">
                   <button
                     type="button"
                     onClick={() => {
@@ -499,7 +499,7 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
                       onInteract();
                     }}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-md cursor-pointer ${
-                      algo === 'bfs' ? 'bg-[#1E3A5F] text-white' : 'text-[#475569]'
+                      algo === 'bfs' ? 'bg-app-primary text-white' : 'text-app-muted'
                     }`}
                   >
                     BFS (Queue)
@@ -513,7 +513,7 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
                       onInteract();
                     }}
                     className={`px-3 py-1.5 text-xs font-semibold rounded-md cursor-pointer ${
-                      algo === 'dfs' ? 'bg-[#1E3A5F] text-white' : 'text-[#475569]'
+                      algo === 'dfs' ? 'bg-app-primary text-white' : 'text-app-muted'
                     }`}
                   >
                     DFS (Stack)
@@ -528,7 +528,7 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
                     setIsPlaying(false);
                     onInteract();
                   }}
-                  className="px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white font-mono text-xs text-[#0F172A]"
+                  className="px-2.5 py-1.5 rounded-lg border border-app-border bg-app-surface font-mono text-xs text-app-ink"
                   aria-label="Simpul Awal Traversal"
                 >
                   {nodes.map((n) => (
@@ -546,7 +546,7 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
                     setIsPlaying(false);
                     setStepIdx((p) => Math.max(0, p - 1));
                   }}
-                  className="p-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F1F5F9] cursor-pointer"
+                  className="p-2 rounded-lg border border-app-border bg-app-surface hover:bg-app-elevated cursor-pointer"
                 >
                   <SkipBack className="w-3.5 h-3.5" />
                 </button>
@@ -573,7 +573,7 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
                     setIsPlaying(false);
                     setStepIdx((p) => Math.min(steps.length - 1, p + 1));
                   }}
-                  className="p-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F1F5F9] cursor-pointer"
+                  className="p-2 rounded-lg border border-app-border bg-app-surface hover:bg-app-elevated cursor-pointer"
                 >
                   <SkipForward className="w-3.5 h-3.5" />
                 </button>
@@ -582,23 +582,23 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
 
             {currentStep && (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs pt-1">
-                <div className="bg-white border border-[#E2E8F0] rounded-lg p-2.5">
-                  <div className="text-[#64748B]">
+                <div className="bg-app-surface border border-app-border rounded-lg p-2.5">
+                  <div className="text-app-muted">
                     {algo === 'bfs' ? 'Queue (FIFO)' : 'Stack (LIFO)'}
                   </div>
-                  <div className="font-mono font-bold text-[#1D4ED8] mt-0.5">
+                  <div className="font-mono font-bold text-app-brand mt-0.5">
                     [{currentStep.frontier.join(', ')}]
                   </div>
                 </div>
-                <div className="bg-white border border-[#E2E8F0] rounded-lg p-2.5">
-                  <div className="text-[#64748B]">Himpunan Dikunjungi</div>
-                  <div className="font-mono font-bold text-[#0F172A] mt-0.5">
+                <div className="bg-app-surface border border-app-border rounded-lg p-2.5">
+                  <div className="text-app-muted">Himpunan Dikunjungi</div>
+                  <div className="font-mono font-bold text-app-ink mt-0.5">
                     &#123;{currentStep.visited.join(', ')}&#125;
                   </div>
                 </div>
-                <div className="bg-white border border-[#E2E8F0] rounded-lg p-2.5">
-                  <div className="text-[#64748B]">Urutan Traversal</div>
-                  <div className="font-mono font-bold text-[#D97706] mt-0.5">
+                <div className="bg-app-surface border border-app-border rounded-lg p-2.5">
+                  <div className="text-app-muted">Urutan Traversal</div>
+                  <div className="font-mono font-bold text-app-accent mt-0.5">
                     {currentStep.order.length > 0 ? currentStep.order.join(' → ') : '—'}
                   </div>
                 </div>
@@ -606,8 +606,8 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
             )}
 
             {currentStep && (
-              <p className="text-xs text-[#334155]">
-                <strong className="text-[#1E3A5F]">Langkah {currentStep.stepLabel}:</strong>{' '}
+              <p className="text-xs text-app-body">
+                <strong className="text-app-brand">Langkah {currentStep.stepLabel}:</strong>{' '}
                 {currentStep.note}
               </p>
             )}
@@ -617,13 +617,13 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
         {/* Right Live Representation Sync Deck */}
         <div className="lg:col-span-5 space-y-5">
           {/* Add Edge Box */}
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 space-y-3">
-            <div className="text-sm font-bold text-[#0F172A]">Tambah Sisi (Edge) Baru</div>
+          <div className="bg-app-surface border border-app-border rounded-xl p-5 space-y-3">
+            <div className="text-sm font-bold text-app-ink">Tambah Sisi (Edge) Baru</div>
             <div className="grid grid-cols-3 gap-2">
               <select
                 value={edgeFrom}
                 onChange={(e) => setEdgeFrom(e.target.value)}
-                className="px-2.5 py-2 rounded-lg border border-[#E2E8F0] font-mono text-xs bg-white"
+                className="px-2.5 py-2 rounded-lg border border-app-border font-mono text-xs bg-app-surface"
               >
                 {nodes.map((n) => (
                   <option key={n.id} value={n.id}>
@@ -634,7 +634,7 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
               <select
                 value={edgeTo}
                 onChange={(e) => setEdgeTo(e.target.value)}
-                className="px-2.5 py-2 rounded-lg border border-[#E2E8F0] font-mono text-xs bg-white"
+                className="px-2.5 py-2 rounded-lg border border-app-border font-mono text-xs bg-app-surface"
               >
                 {nodes.map((n) => (
                   <option key={n.id} value={n.id}>
@@ -648,14 +648,14 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
                   min={1}
                   value={edgeWeight}
                   onChange={(e) => setEdgeWeight(e.target.value)}
-                  className="px-2.5 py-2 rounded-lg border border-[#E2E8F0] font-mono text-xs tabular-nums"
+                  className="px-2.5 py-2 rounded-lg border border-app-border font-mono text-xs tabular-nums"
                   placeholder="Bobot"
                 />
               ) : (
                 <button
                   type="button"
                   onClick={handleAddEdge}
-                  className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-lg bg-[#1E3A5F] hover:bg-[#162C49] text-white text-xs font-medium cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1 py-2 px-3 rounded-lg bg-app-primary hover:bg-app-primary-hover text-white text-xs font-medium cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" /> Tambah
                 </button>
@@ -665,7 +665,7 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
               <button
                 type="button"
                 onClick={handleAddEdge}
-                className="w-full inline-flex items-center justify-center gap-1 py-2 px-3 rounded-lg bg-[#1E3A5F] hover:bg-[#162C49] text-white text-xs font-medium cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-1 py-2 px-3 rounded-lg bg-app-primary hover:bg-app-primary-hover text-white text-xs font-medium cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" /> Tambah Sisi Berbobot
               </button>
@@ -673,8 +673,8 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
           </div>
 
           {/* Synchronized Matrix / List / Degree Inspector */}
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 space-y-4">
-            <div className="flex items-center gap-1 p-1 bg-[#F1F5F9] rounded-lg border border-[#E2E8F0]">
+          <div className="bg-app-surface border border-app-border rounded-xl p-5 space-y-4">
+            <div className="flex items-center gap-1 p-1 bg-app-elevated rounded-lg border border-app-border">
               {(
                 [
                   { id: 'list', label: 'Daftar Ketetanggaan' },
@@ -687,7 +687,7 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
                   type="button"
                   onClick={() => setRepTab(tab.id)}
                   className={`flex-1 py-1.5 px-2 text-xs font-medium rounded-md cursor-pointer whitespace-nowrap ${
-                    repTab === tab.id ? 'bg-white text-[#1E3A5F] shadow-xs' : 'text-[#475569]'
+                    repTab === tab.id ? 'bg-app-surface text-app-brand shadow-xs' : 'text-app-muted'
                   }`}
                 >
                   {tab.label}
@@ -700,11 +700,11 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
                 {nodes.map((n) => (
                   <div
                     key={n.id}
-                    className="flex items-center gap-2 p-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]"
+                    className="flex items-center gap-2 p-2 rounded-lg bg-app-elevated border border-app-border"
                   >
-                    <span className="font-bold text-[#1E3A5F] min-w-[68px]">{n.id}</span>
+                    <span className="font-bold text-app-brand min-w-[68px]">{n.id}</span>
                     <span className="text-[#94A3B8]">→</span>
-                    <span className="text-[#0F172A]">
+                    <span className="text-app-ink">
                       {adj[n.id]?.length
                         ? adj[n.id]
                             .map((x) => (weighted ? `${x.to}(${x.weight})` : x.to))
@@ -721,11 +721,11 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
                 <table className="w-full text-xs font-mono tabular-nums border-collapse">
                   <thead>
                     <tr>
-                      <th className="p-1.5 border border-[#E2E8F0] bg-[#F1F5F9] text-left">V</th>
+                      <th className="p-1.5 border border-app-border bg-app-elevated text-left">V</th>
                       {nodes.map((col) => (
                         <th
                           key={col.id}
-                          className="p-1.5 border border-[#E2E8F0] bg-[#F1F5F9] text-center"
+                          className="p-1.5 border border-app-border bg-app-elevated text-center"
                         >
                           {col.id.slice(0, 3)}
                         </th>
@@ -735,7 +735,7 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
                   <tbody>
                     {nodes.map((row) => (
                       <tr key={row.id}>
-                        <td className="p-1.5 border border-[#E2E8F0] bg-[#F8FAFC] font-bold">
+                        <td className="p-1.5 border border-app-border bg-app-elevated font-bold">
                           {row.id.slice(0, 3)}
                         </td>
                         {nodes.map((col) => {
@@ -744,8 +744,8 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
                           return (
                             <td
                               key={col.id}
-                              className={`p-1.5 border border-[#E2E8F0] text-center ${
-                                cellVal > 0 ? 'bg-blue-50 font-bold text-[#1D4ED8]' : 'text-[#94A3B8]'
+                              className={`p-1.5 border border-app-border text-center ${
+                                cellVal > 0 ? 'bg-app-elevated font-bold text-app-brand' : 'text-[#94A3B8]'
                               }`}
                             >
                               {cellVal}
@@ -763,31 +763,31 @@ export function GraphSimulator({ onInteract }: SimulatorProps) {
               <div className="overflow-x-auto">
                 <table className="w-full text-xs font-mono tabular-nums border-collapse">
                   <thead>
-                    <tr className="bg-[#F1F5F9] text-[#334155]">
-                      <th className="p-2 border border-[#E2E8F0] text-left">Simpul</th>
+                    <tr className="bg-app-elevated text-app-body">
+                      <th className="p-2 border border-app-border text-left">Simpul</th>
                       {directed ? (
                         <>
-                          <th className="p-2 border border-[#E2E8F0] text-center">In-Deg</th>
-                          <th className="p-2 border border-[#E2E8F0] text-center">Out-Deg</th>
+                          <th className="p-2 border border-app-border text-center">In-Deg</th>
+                          <th className="p-2 border border-app-border text-center">Out-Deg</th>
                         </>
                       ) : (
-                        <th className="p-2 border border-[#E2E8F0] text-center">Derajat</th>
+                        <th className="p-2 border border-app-border text-center">Derajat</th>
                       )}
                     </tr>
                   </thead>
                   <tbody>
                     {degreeStats.map((d) => (
                       <tr key={d.id}>
-                        <td className="p-2 border border-[#E2E8F0] font-bold text-[#0F172A]">
+                        <td className="p-2 border border-app-border font-bold text-app-ink">
                           {d.id}
                         </td>
                         {directed ? (
                           <>
-                            <td className="p-2 border border-[#E2E8F0] text-center">{d.inDeg}</td>
-                            <td className="p-2 border border-[#E2E8F0] text-center">{d.outDeg}</td>
+                            <td className="p-2 border border-app-border text-center">{d.inDeg}</td>
+                            <td className="p-2 border border-app-border text-center">{d.outDeg}</td>
                           </>
                         ) : (
-                          <td className="p-2 border border-[#E2E8F0] text-center font-semibold text-[#1D4ED8]">
+                          <td className="p-2 border border-app-border text-center font-semibold text-app-brand">
                             {d.total}
                           </td>
                         )}

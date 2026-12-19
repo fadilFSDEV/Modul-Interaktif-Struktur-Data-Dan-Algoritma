@@ -304,43 +304,43 @@ export function TreeSimulator({ onInteract }: SimulatorProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Left Interactive Tree Canvas */}
-      <div className="lg:col-span-8 bg-white border border-[#E2E8F0] rounded-xl p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E2E8F0]">
+      <div className="lg:col-span-8 bg-app-surface border border-app-border rounded-xl p-6 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-app-border">
           <div>
-            <h3 className="text-lg font-bold text-[#0F172A]">
+            <h3 className="text-lg font-bold text-app-ink">
               Kanvas Binary Search Tree &amp; AVL Balance Factor
             </h3>
-            <p className="text-xs text-[#475569] tabular-nums">
-              Total Node: <strong className="font-mono text-[#0F172A]">{nodes.length}</strong> ·
-              Tinggi Tree: <strong className="font-mono text-[#0F172A]">{Math.max(0, getHeight(root))}</strong> ·
+            <p className="text-xs text-app-muted tabular-nums">
+              Total Node: <strong className="font-mono text-app-ink">{nodes.length}</strong> ·
+              Tinggi Tree: <strong className="font-mono text-app-ink">{Math.max(0, getHeight(root))}</strong> ·
               Status AVL:{' '}
               {hasImbalance ? (
-                <span className="inline-flex items-center gap-1 text-red-700 font-semibold">
+                <span className="inline-flex items-center gap-1 text-app-danger font-semibold">
                   <AlertTriangle className="w-3.5 h-3.5" /> Tidak Seimbang (|BF| &gt; 1)
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
+                <span className="inline-flex items-center gap-1 text-app-success font-semibold">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Seimbang (BF ∈ &#123;-1, 0, 1&#125;)
                 </span>
               )}
             </p>
           </div>
 
-          <label className="inline-flex items-center gap-2 text-xs font-medium text-[#334155] cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-xs font-medium text-app-body cursor-pointer">
             <input
               type="checkbox"
               checked={showBalance}
               onChange={(e) => setShowBalance(e.target.checked)}
-              className="rounded border-[#CBD5E1] text-[#1E3A5F]"
+              className="rounded border-app-border-strong text-app-brand"
             />
             Tampilkan Balance Factor (BF)
           </label>
         </div>
 
         {/* SVG Tree Viewport */}
-        <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg overflow-x-auto">
+        <div className="bg-app-elevated border border-app-border rounded-lg overflow-x-auto">
           {nodes.length === 0 ? (
-            <div className="h-[320px] flex items-center justify-center font-mono text-sm text-[#64748B]">
+            <div className="h-[320px] flex items-center justify-center font-mono text-sm text-app-muted">
               Tree kosong — sisipkan angka untuk membuat Root.
             </div>
           ) : (
@@ -439,9 +439,9 @@ export function TreeSimulator({ onInteract }: SimulatorProps) {
         </div>
 
         {/* Step-by-Step Traversal Player */}
-        <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-3">
+        <div className="rounded-lg border border-app-border bg-app-elevated p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-1 p-1 bg-white rounded-lg border border-[#E2E8F0]">
+            <div className="flex items-center gap-1 p-1 bg-app-surface rounded-lg border border-app-border">
               {(
                 [
                   { id: 'preorder', label: 'Preorder (Root-L-R)' },
@@ -458,7 +458,7 @@ export function TreeSimulator({ onInteract }: SimulatorProps) {
                     onInteract();
                   }}
                   className={`px-2.5 py-1.5 text-xs font-medium rounded-md cursor-pointer ${
-                    traversalMode === m.id ? 'bg-[#1E3A5F] text-white' : 'text-[#475569]'
+                    traversalMode === m.id ? 'bg-app-primary text-white' : 'text-app-muted'
                   }`}
                 >
                   {m.label}
@@ -473,7 +473,7 @@ export function TreeSimulator({ onInteract }: SimulatorProps) {
                   setIsPlaying(false);
                   setStepIdx((prev) => Math.max(-1, prev - 1));
                 }}
-                className="p-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F1F5F9] text-[#0F172A] cursor-pointer"
+                className="p-2 rounded-lg border border-app-border bg-app-surface hover:bg-app-elevated text-app-ink cursor-pointer"
                 title="Langkah Sebelumnya"
               >
                 <SkipBack className="w-3.5 h-3.5" />
@@ -493,7 +493,7 @@ export function TreeSimulator({ onInteract }: SimulatorProps) {
                   setIsPlaying(false);
                   setStepIdx((prev) => Math.min(traversalOrder.length - 1, prev + 1));
                 }}
-                className="p-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F1F5F9] text-[#0F172A] cursor-pointer"
+                className="p-2 rounded-lg border border-app-border bg-app-surface hover:bg-app-elevated text-app-ink cursor-pointer"
                 title="Langkah Berikutnya"
               >
                 <SkipForward className="w-3.5 h-3.5" />
@@ -502,41 +502,41 @@ export function TreeSimulator({ onInteract }: SimulatorProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-semibold text-[#1E3A5F]">Output Urutan:</span>
+            <span className="font-semibold text-app-brand">Output Urutan:</span>
             {visitedSoFar.length === 0 ? (
-              <span className="font-mono text-[#64748B]">
+              <span className="font-mono text-app-muted">
                 (Tekan Putar atau Langkah Berikutnya untuk menelusuri)
               </span>
             ) : (
-              <span className="font-mono font-semibold text-[#0F172A] tabular-nums">
+              <span className="font-mono font-semibold text-app-ink tabular-nums">
                 {visitedSoFar.join(' → ')}
               </span>
             )}
           </div>
         </div>
 
-        <div className="text-sm text-[#334155]">
-          <strong className="text-[#1E3A5F]">Log:</strong> {log}
+        <div className="text-sm text-app-body">
+          <strong className="text-app-brand">Log:</strong> {log}
         </div>
       </div>
 
       {/* Right Control & Node Inspector Deck */}
       <div className="lg:col-span-4 space-y-5">
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 space-y-4">
-          <div className="text-sm font-bold text-[#0F172A]">Operasi Binary Search Tree</div>
+        <div className="bg-app-surface border border-app-border rounded-xl p-5 space-y-4">
+          <div className="text-sm font-bold text-app-ink">Operasi Binary Search Tree</div>
           <div className="flex gap-2">
             <input
               type="number"
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleInsert()}
-              className="flex-1 px-3 py-2 rounded-lg border border-[#E2E8F0] font-mono text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+              className="flex-1 px-3 py-2 rounded-lg border border-app-border font-mono text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
               placeholder="Angka (mis. 35)"
             />
             <button
               type="button"
               onClick={handleInsert}
-              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-[#1E3A5F] hover:bg-[#162C49] text-white text-xs font-medium cursor-pointer"
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-app-primary hover:bg-app-primary-hover text-white text-xs font-medium cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" /> Insert
             </button>
@@ -546,35 +546,35 @@ export function TreeSimulator({ onInteract }: SimulatorProps) {
             <button
               type="button"
               onClick={handleSearch}
-              className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white text-[#0F172A] text-xs font-medium cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-app-border bg-app-elevated hover:bg-app-surface text-app-ink text-xs font-medium cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" /> Search
             </button>
             <button
               type="button"
               onClick={() => handleDelete()}
-              className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-800 text-xs font-medium cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-app-danger-border bg-app-danger-soft hover:bg-red-100 text-app-danger text-xs font-medium cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" /> Delete
             </button>
             <button
               type="button"
               onClick={() => handleFindMinMax('min')}
-              className="py-2 px-3 rounded-lg border border-[#E2E8F0] text-[#334155] hover:bg-[#F8FAFC] text-xs font-medium cursor-pointer"
+              className="py-2 px-3 rounded-lg border border-app-border text-app-body hover:bg-app-hover text-xs font-medium cursor-pointer"
             >
               findMin()
             </button>
             <button
               type="button"
               onClick={() => handleFindMinMax('max')}
-              className="py-2 px-3 rounded-lg border border-[#E2E8F0] text-[#334155] hover:bg-[#F8FAFC] text-xs font-medium cursor-pointer"
+              className="py-2 px-3 rounded-lg border border-app-border text-app-body hover:bg-app-hover text-xs font-medium cursor-pointer"
             >
               findMax()
             </button>
           </div>
 
-          <div className="pt-3 border-t border-[#E2E8F0] space-y-2">
-            <div className="text-xs font-semibold text-[#475569]">Preset Modul 4</div>
+          <div className="pt-3 border-t border-app-border space-y-2">
+            <div className="text-xs font-semibold text-app-muted">Preset Modul 4</div>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -586,7 +586,7 @@ export function TreeSimulator({ onInteract }: SimulatorProps) {
                   setSearchPath([]);
                   setLog('Dimuat preset BST Modul 4: {50, 30, 70, 20, 40, 60, 80, 25}.');
                 }}
-                className="inline-flex items-center justify-center gap-1 py-2 px-2.5 rounded-lg border border-[#E2E8F0] text-xs font-medium text-[#1E3A5F] hover:bg-[#F8FAFC] cursor-pointer"
+                className="inline-flex items-center justify-center gap-1 py-2 px-2.5 rounded-lg border border-app-border text-xs font-medium text-app-brand hover:bg-app-hover cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" /> Preset Modul
               </button>
@@ -600,7 +600,7 @@ export function TreeSimulator({ onInteract }: SimulatorProps) {
                   setSearchPath([]);
                   setLog('Dimuat Left-Skewed Tree: perhatikan Balance Factor melebihi +1 (tidak seimbang).');
                 }}
-                className="py-2 px-2.5 rounded-lg border border-amber-200 bg-amber-50 text-xs font-medium text-amber-900 hover:bg-amber-100 cursor-pointer"
+                className="py-2 px-2.5 rounded-lg border border-app-accent/45 bg-app-accent-soft text-xs font-medium text-app-accent hover:bg-amber-100 cursor-pointer"
               >
                 Skewed (AVL Alert)
               </button>
@@ -609,14 +609,14 @@ export function TreeSimulator({ onInteract }: SimulatorProps) {
         </div>
 
         {/* Node Terminology Inspector */}
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 space-y-3">
+        <div className="bg-app-surface border border-app-border rounded-xl p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <div className="text-sm font-bold text-[#0F172A]">Inspektor Terminologi Node</div>
+            <div className="text-sm font-bold text-app-ink">Inspektor Terminologi Node</div>
             {selectedNode && (
               <button
                 type="button"
                 onClick={() => handleDelete(selectedNode.val)}
-                className="text-xs text-red-600 hover:underline cursor-pointer"
+                className="text-xs text-app-danger hover:underline cursor-pointer"
               >
                 Hapus Node {selectedNode.val}
               </button>
@@ -626,12 +626,12 @@ export function TreeSimulator({ onInteract }: SimulatorProps) {
           {selectedNode ? (
             <dl className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs">
               <div>
-                <dt className="text-[#64748B]">Nilai Node</dt>
-                <dd className="font-mono font-bold text-sm text-[#1E3A5F]">{selectedNode.val}</dd>
+                <dt className="text-app-muted">Nilai Node</dt>
+                <dd className="font-mono font-bold text-sm text-app-brand">{selectedNode.val}</dd>
               </div>
               <div>
-                <dt className="text-[#64748B]">Peran Struktural</dt>
-                <dd className="font-semibold text-[#0F172A]">
+                <dt className="text-app-muted">Peran Struktural</dt>
+                <dd className="font-semibold text-app-ink">
                   {selectedNode.isRoot
                     ? 'Root'
                     : selectedNode.isLeaf
@@ -640,22 +640,22 @@ export function TreeSimulator({ onInteract }: SimulatorProps) {
                 </dd>
               </div>
               <div>
-                <dt className="text-[#64748B]">Level / Depth</dt>
-                <dd className="font-mono font-semibold text-[#0F172A] tabular-nums">
+                <dt className="text-app-muted">Level / Depth</dt>
+                <dd className="font-mono font-semibold text-app-ink tabular-nums">
                   {selectedNode.depth}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#64748B]">Height (ke Leaf)</dt>
-                <dd className="font-mono font-semibold text-[#0F172A] tabular-nums">
+                <dt className="text-app-muted">Height (ke Leaf)</dt>
+                <dd className="font-mono font-semibold text-app-ink tabular-nums">
                   {selectedNode.height}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#64748B]">Balance Factor</dt>
+                <dt className="text-app-muted">Balance Factor</dt>
                 <dd
                   className={`font-mono font-bold tabular-nums ${
-                    Math.abs(selectedNode.balanceFactor) > 1 ? 'text-red-600' : 'text-emerald-700'
+                    Math.abs(selectedNode.balanceFactor) > 1 ? 'text-app-danger' : 'text-app-success'
                   }`}
                 >
                   {selectedNode.balanceFactor > 0
@@ -665,14 +665,14 @@ export function TreeSimulator({ onInteract }: SimulatorProps) {
                 </dd>
               </div>
               <div>
-                <dt className="text-[#64748B]">Ancestors</dt>
-                <dd className="font-mono text-[#0F172A]">
+                <dt className="text-app-muted">Ancestors</dt>
+                <dd className="font-mono text-app-ink">
                   {selectedNode.ancestors.length > 0 ? selectedNode.ancestors.join(', ') : 'Tidak ada (Root)'}
                 </dd>
               </div>
             </dl>
           ) : (
-            <p className="text-xs text-[#64748B]">
+            <p className="text-xs text-app-muted">
               Klik salah satu lingkaran node pada kanvas pohon untuk memeriksa atributnya.
             </p>
           )}

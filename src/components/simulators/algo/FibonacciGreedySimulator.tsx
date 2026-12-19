@@ -303,7 +303,7 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
     <div className="space-y-5">
       {/* Mode Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
+        <div className="inline-flex rounded-xl border border-app-border bg-app-elevated p-1">
           <button
             type="button"
             onClick={() => {
@@ -312,8 +312,8 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
             }}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
               mode === 'fibonacci'
-                ? 'bg-[#1E3A5F] text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-app-primary text-white shadow-sm'
+                : 'text-app-body hover:text-app-ink'
             }`}
           >
             <Search className="h-3.5 w-3.5" />
@@ -327,8 +327,8 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
             }}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
               mode === 'greedy'
-                ? 'bg-[#1E3A5F] text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-app-primary text-white shadow-sm'
+                : 'text-app-body hover:text-app-ink'
             }`}
           >
             <Coins className="h-3.5 w-3.5" />
@@ -338,7 +338,7 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
 
         {mode === 'fibonacci' && (
           <div className="flex flex-wrap items-center gap-2">
-            <label className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
+            <label className="flex items-center gap-2 rounded-xl border border-app-border bg-app-surface px-3 py-1.5 text-xs font-medium text-app-body">
               <span>Target:</span>
               <input
                 type="number"
@@ -349,7 +349,7 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
                   setFibPlaying(false);
                   onInteract();
                 }}
-                className="w-20 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-xs font-semibold text-slate-900 tabular-nums focus:border-[#1D4ED8] focus:outline-none"
+                className="w-20 rounded-md border border-app-border bg-app-elevated px-2 py-1 font-mono text-xs font-semibold text-app-ink tabular-nums focus:border-app-brand focus:outline-none"
               />
             </label>
             <button
@@ -376,7 +376,7 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
                 onInteract();
               }}
               disabled={fibStepIdx >= fibSteps.length - 1}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 whitespace-nowrap hover:bg-slate-50 disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-app-border bg-app-surface px-3 py-2 text-xs font-semibold text-app-body whitespace-nowrap hover:bg-app-hover disabled:opacity-40"
             >
               <SkipForward className="h-3.5 w-3.5" />
               Langkah
@@ -388,7 +388,7 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
                 setFibStepIdx(0);
                 onInteract();
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 whitespace-nowrap hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-app-border bg-app-surface px-3 py-2 text-xs font-semibold text-app-body whitespace-nowrap hover:bg-app-hover"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
@@ -410,10 +410,10 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-center"
+                className="rounded-xl border border-app-border bg-app-surface px-3 py-2.5 text-center"
               >
-                <div className="font-mono text-[11px] font-medium text-slate-500">{item.label}</div>
-                <div className="mt-0.5 font-mono text-lg font-bold text-[#1E3A5F] tabular-nums">
+                <div className="font-mono text-[11px] font-medium text-app-muted">{item.label}</div>
+                <div className="mt-0.5 font-mono text-lg font-bold text-app-brand tabular-nums">
                   {item.value}
                 </div>
               </div>
@@ -421,13 +421,13 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
           </div>
 
           {/* Array Boxes */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+          <div className="rounded-2xl border border-app-border bg-app-elevated p-4">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-app-body">
               <span>
                 Langkah <strong className="tabular-nums">{fibStepIdx + 1}</strong> /{' '}
                 <strong className="tabular-nums">{fibSteps.length}</strong> · Array Terurut Modul 5
               </span>
-              <span className="font-mono text-[11px] text-slate-500">
+              <span className="font-mono text-[11px] text-app-muted">
                 i = min(offset + fibMMm2, n - 1)
               </span>
             </div>
@@ -439,10 +439,10 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
                   !isFound &&
                   (idx <= currentFib.eliminatedLeftMax || idx >= currentFib.eliminatedRightMin);
 
-                let style = 'border-slate-200 bg-white text-slate-900';
+                let style = 'border-app-border bg-app-surface text-app-ink';
                 if (isFound) style = 'border-emerald-600 bg-emerald-600 text-white shadow-sm';
-                else if (isProbe) style = 'border-[#1D4ED8] bg-[#1D4ED8] text-white shadow-sm';
-                else if (isEliminated) style = 'border-slate-200 bg-slate-200/70 text-slate-400 line-through';
+                else if (isProbe) style = 'border-app-brand bg-[#1D4ED8] text-white shadow-sm';
+                else if (isEliminated) style = 'border-app-border bg-slate-200/70 text-slate-400 line-through';
 
                 return (
                   <div key={idx} className="flex flex-col items-center">
@@ -459,9 +459,9 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
                       <span className="font-mono text-sm font-bold tabular-nums">{val}</span>
                     </div>
                     <div className="mt-1 min-h-4 font-mono text-[10px] font-bold">
-                      {isProbe && <span className="text-[#D97706]">i={idx}</span>}
+                      {isProbe && <span className="text-app-accent">i={idx}</span>}
                       {!isProbe && currentFib.offset === idx && (
-                        <span className="text-slate-500">off</span>
+                        <span className="text-app-muted">off</span>
                       )}
                     </div>
                   </div>
@@ -470,7 +470,7 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-sm font-medium text-slate-800">
+          <div className="rounded-xl border border-app-border bg-app-surface p-3.5 text-sm font-medium text-app-ink">
             {currentFib.message}
           </div>
         </div>
@@ -491,9 +491,9 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
                   className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                     coinPresetId === preset.id
                       ? preset.isTrap
-                        ? 'border-amber-500 bg-amber-50 text-amber-900'
-                        : 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8]'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                        ? 'border-amber-500 bg-app-accent-soft text-app-accent'
+                        : 'border-app-brand bg-app-elevated text-app-brand'
+                      : 'border-app-border bg-app-surface text-app-body hover:bg-app-hover'
                   }`}
                 >
                   {preset.label}
@@ -501,7 +501,7 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
               ))}
             </div>
 
-            <label className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
+            <label className="flex items-center gap-2 rounded-xl border border-app-border bg-app-surface px-3 py-1.5 text-xs font-medium text-app-body">
               <span>Nominal Target:</span>
               <input
                 type="number"
@@ -512,14 +512,14 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
                   setCoinTargetInput(e.target.value);
                   onInteract();
                 }}
-                className="w-24 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-xs font-semibold text-slate-900 tabular-nums focus:border-[#1D4ED8] focus:outline-none"
+                className="w-24 rounded-md border border-app-border bg-app-elevated px-2 py-1 font-mono text-xs font-semibold text-app-ink tabular-nums focus:border-app-brand focus:outline-none"
               />
             </label>
           </div>
 
           {/* Greedy vs Optimal Warning Banner */}
           {(isGreedySuboptimal || coinPreset.isTrap) && optimalResult && (
-            <div className="rounded-xl border border-amber-300 bg-amber-50 p-4">
+            <div className="rounded-xl border border-amber-300 bg-app-accent-soft p-4">
               <div className="flex items-start gap-3">
                 <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
                 <div className="space-y-2 text-xs text-amber-950">
@@ -532,17 +532,17 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
                       : coinPreset.dpNote}
                   </p>
                   <div className="grid gap-2 pt-1 sm:grid-cols-2">
-                    <div className="rounded-lg border border-amber-200 bg-white p-2.5">
-                      <div className="text-[11px] font-semibold text-amber-800">Hasil Greedy</div>
-                      <div className="mt-0.5 font-mono text-sm font-bold text-slate-900 tabular-nums">
+                    <div className="rounded-lg border border-app-accent/45 bg-app-surface p-2.5">
+                      <div className="text-[11px] font-semibold text-app-accent">Hasil Greedy</div>
+                      <div className="mt-0.5 font-mono text-sm font-bold text-app-ink tabular-nums">
                         {greedyResult.chosen.join(' + ')} ({greedyResult.chosen.length} koin)
                       </div>
                     </div>
-                    <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-2.5">
-                      <div className="text-[11px] font-semibold text-emerald-800">
+                    <div className="rounded-lg border border-app-success-border bg-app-success-soft/70 p-2.5">
+                      <div className="text-[11px] font-semibold text-app-success">
                         Optimal (Dynamic Programming)
                       </div>
-                      <div className="mt-0.5 font-mono text-sm font-bold text-emerald-900 tabular-nums">
+                      <div className="mt-0.5 font-mono text-sm font-bold text-app-success tabular-nums">
                         {optimalResult.join(' + ')} ({optimalResult.length} koin)
                       </div>
                     </div>
@@ -554,8 +554,8 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
 
           {/* Available Denominations & Summary */}
           <div className="grid gap-3 md:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-3.5 md:col-span-2">
-              <div className="text-xs font-semibold text-slate-500">
+            <div className="rounded-xl border border-app-border bg-app-surface p-3.5 md:col-span-2">
+              <div className="text-xs font-semibold text-app-muted">
                 Pecahan Koin Tersedia (Urut Menurun)
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -566,18 +566,18 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
                       key={c}
                       className={`rounded-lg border px-3 py-1.5 font-mono text-xs font-bold tabular-nums ${
                         usedCount > 0
-                          ? 'border-[#1D4ED8] bg-blue-50 text-[#1E3A5F]'
-                          : 'border-slate-200 bg-slate-50 text-slate-400'
+                          ? 'border-app-brand bg-app-elevated text-app-brand'
+                          : 'border-app-border bg-app-elevated text-slate-400'
                       }`}
                     >
                       {c.toLocaleString('id-ID')}{' '}
-                      <span className="font-normal text-slate-500">×{usedCount}</span>
+                      <span className="font-normal text-app-muted">×{usedCount}</span>
                     </div>
                   );
                 })}
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-[#1E3A5F] p-3.5 text-white">
+            <div className="rounded-xl border border-app-border bg-app-primary p-3.5 text-white">
               <div className="text-xs font-medium text-blue-200">Total Koin Greedy</div>
               <div className="mt-1 font-mono text-2xl font-bold tabular-nums">
                 {greedyResult.chosen.length} koin
@@ -591,9 +591,9 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
           </div>
 
           {/* Step-by-Step Trace Table */}
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div className="overflow-x-auto rounded-xl border border-app-border bg-app-surface">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
+              <thead className="border-b border-app-border bg-app-elevated text-app-body">
                 <tr>
                   <th className="px-3.5 py-2.5 font-semibold">Langkah</th>
                   <th className="px-3.5 py-2.5 font-semibold">Sisa Sebelum</th>
@@ -603,22 +603,22 @@ export default function FibonacciGreedySimulator({ onInteract }: FibonacciGreedy
               </thead>
               <tbody className="divide-y divide-slate-100 font-mono tabular-nums">
                 {greedyResult.trace.slice(0, 15).map((row) => (
-                  <tr key={row.stepNo} className="hover:bg-slate-50">
-                    <td className="px-3.5 py-2 text-slate-500">#{row.stepNo}</td>
-                    <td className="px-3.5 py-2 text-slate-700">
+                  <tr key={row.stepNo} className="hover:bg-app-hover">
+                    <td className="px-3.5 py-2 text-app-muted">#{row.stepNo}</td>
+                    <td className="px-3.5 py-2 text-app-body">
                       {row.beforeRemaining.toLocaleString('id-ID')}
                     </td>
-                    <td className="px-3.5 py-2 font-bold text-[#1D4ED8]">
+                    <td className="px-3.5 py-2 font-bold text-app-brand">
                       - {row.coin.toLocaleString('id-ID')}
                     </td>
-                    <td className="px-3.5 py-2 font-semibold text-emerald-700">
+                    <td className="px-3.5 py-2 font-semibold text-app-success">
                       {row.afterRemaining.toLocaleString('id-ID')}
                     </td>
                   </tr>
                 ))}
                 {greedyResult.trace.length === 0 && (
                   <tr>
-                    <td colSpan={4} className="px-3.5 py-4 text-center font-sans text-slate-500">
+                    <td colSpan={4} className="px-3.5 py-4 text-center font-sans text-app-muted">
                       Masukkan nominal target lebih besar dari pecahan terkecil untuk melihat langkah Greedy.
                     </td>
                   </tr>

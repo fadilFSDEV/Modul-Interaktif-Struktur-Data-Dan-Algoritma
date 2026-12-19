@@ -286,7 +286,7 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
     <div className="space-y-5">
       {/* Mode Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
+        <div className="inline-flex rounded-xl border border-app-border bg-app-elevated p-1">
           <button
             type="button"
             onClick={() => {
@@ -295,8 +295,8 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
             }}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
               mode === 'array-bst'
-                ? 'bg-[#1E3A5F] text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-app-primary text-white shadow-sm'
+                : 'text-app-body hover:text-app-ink'
             }`}
           >
             <GitFork className="h-3.5 w-3.5" />
@@ -310,8 +310,8 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
             }}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
               mode === 'huffman'
-                ? 'bg-[#1E3A5F] text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-app-primary text-white shadow-sm'
+                : 'text-app-body hover:text-app-ink'
             }`}
           >
             <Binary className="h-3.5 w-3.5" />
@@ -326,7 +326,7 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
               value={bstInput}
               onChange={(e) => setBstInput(e.target.value)}
               placeholder="Angka"
-              className="w-20 rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-slate-900 tabular-nums focus:border-[#1D4ED8] focus:outline-none"
+              className="w-20 rounded-xl border border-app-border bg-app-surface px-3 py-1.5 font-mono text-xs font-semibold text-app-ink tabular-nums focus:border-app-brand focus:outline-none"
             />
             <button
               type="button"
@@ -339,7 +339,7 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
             <button
               type="button"
               onClick={() => handleSearch()}
-              className="inline-flex items-center gap-1 rounded-xl border border-[#1D4ED8] bg-blue-50 px-3 py-2 text-xs font-semibold text-[#1D4ED8] whitespace-nowrap hover:bg-blue-100"
+              className="inline-flex items-center gap-1 rounded-xl border border-app-brand bg-app-elevated px-3 py-2 text-xs font-semibold text-app-brand whitespace-nowrap hover:bg-blue-100"
             >
               <Search className="h-3.5 w-3.5" />
               Search
@@ -347,7 +347,7 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
             <button
               type="button"
               onClick={handleDelete}
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 whitespace-nowrap hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-xl border border-app-border bg-app-surface px-3 py-2 text-xs font-semibold text-app-body whitespace-nowrap hover:bg-app-hover"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Delete
@@ -355,7 +355,7 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
             <button
               type="button"
               onClick={handleResetBst}
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 whitespace-nowrap hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-xl border border-app-border bg-app-surface px-3 py-2 text-xs font-semibold text-app-body whitespace-nowrap hover:bg-app-hover"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
@@ -369,29 +369,29 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
           {/* Quick Demo Controls */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-semibold text-slate-500">Uji Cepat:</span>
+              <span className="font-semibold text-app-muted">Uji Cepat:</span>
               <button
                 type="button"
                 onClick={() => handleSearch(25)}
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-app-border bg-app-surface px-2.5 py-1 font-medium text-app-body hover:bg-app-hover"
               >
                 Cari 25 (1 → 2 → 4 → 9)
               </button>
               <button
                 type="button"
                 onClick={() => handleSearch(60)}
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-app-border bg-app-surface px-2.5 py-1 font-medium text-app-body hover:bg-app-hover"
               >
                 Cari 60 (1 → 3 → 6)
               </button>
             </div>
-            <div className="font-mono text-[11px] text-slate-600 tabular-nums">
+            <div className="font-mono text-[11px] text-app-body tabular-nums">
               Inspeksi Indeks [{selectedIdx}]: Kiri = [{selectedIdx * 2}], Kanan = [{selectedIdx * 2 + 1}]
             </div>
           </div>
 
           {/* Synchronized SVG Binary Tree */}
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-slate-50 p-3">
+          <div className="overflow-x-auto rounded-2xl border border-app-border bg-app-elevated p-3">
             <svg viewBox="0 0 640 250" className="mx-auto h-auto w-full max-w-[640px]">
               {/* Edges */}
               {Array.from({ length: MAX_INDEX }, (_, k) => k + 1).map((idx) => {
@@ -491,7 +491,7 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
           {/* 1-Indexed Array Grid */}
           <div>
             <div className="mb-2 flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-700">
+              <span className="font-semibold text-app-body">
                 Representasi Array 1-Indexed (tree[1..15]) — klik sel untuk sorot 2i &amp; 2i+1
               </span>
               <span className="font-mono text-[11px] text-amber-700">
@@ -506,11 +506,11 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
                 const isRight = idx === selectedIdx * 2 + 1;
                 const isFound = foundIndex === idx;
 
-                let cls = 'border-slate-200 bg-white text-slate-800';
+                let cls = 'border-app-border bg-app-surface text-app-ink';
                 if (isFound) cls = 'border-emerald-600 bg-emerald-600 text-white';
-                else if (isSelected) cls = 'border-[#1E3A5F] bg-[#1E3A5F] text-white';
-                else if (isLeft || isRight) cls = 'border-amber-400 bg-amber-50 text-amber-950';
-                else if (val === null) cls = 'border-dashed border-slate-200 bg-slate-50 text-slate-400';
+                else if (isSelected) cls = 'border-app-brand bg-app-primary text-white';
+                else if (isLeft || isRight) cls = 'border-amber-400 bg-app-accent-soft text-amber-950';
+                else if (val === null) cls = 'border-dashed border-app-border bg-app-elevated text-slate-400';
 
                 return (
                   <button
@@ -532,7 +532,7 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-sm font-medium text-slate-800">
+          <div className="rounded-xl border border-app-border bg-app-surface p-3.5 text-sm font-medium text-app-ink">
             {bstMessage}
           </div>
         </div>
@@ -540,7 +540,7 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
         <div className="space-y-4">
           {/* Text Input & Presets */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <label className="flex flex-1 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600">
+            <label className="flex flex-1 items-center gap-2 rounded-xl border border-app-border bg-app-surface px-3 py-2 text-xs font-medium text-app-body">
               <span className="shrink-0 font-semibold">Teks Input:</span>
               <input
                 type="text"
@@ -550,7 +550,7 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
                   setHuffText(e.target.value.toUpperCase());
                   onInteract();
                 }}
-                className="w-full bg-transparent font-mono text-sm font-bold tracking-wider text-slate-900 focus:outline-none"
+                className="w-full bg-transparent font-mono text-sm font-bold tracking-wider text-app-ink focus:outline-none"
                 placeholder="AAABCABCBD"
               />
             </label>
@@ -565,8 +565,8 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
                   }}
                   className={`rounded-lg border px-2.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
                     huffText === sample
-                      ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8]'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                      ? 'border-app-brand bg-app-elevated text-app-brand'
+                      : 'border-app-border bg-app-surface text-app-body hover:bg-app-hover'
                   }`}
                 >
                   {sample}
@@ -577,36 +577,36 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
 
           {/* Bit Savings Summary */}
           <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-              <div className="text-xs font-medium text-slate-500">ASCII 8-bit Tetap</div>
-              <div className="mt-1 font-mono text-xl font-bold text-slate-900 tabular-nums">
+            <div className="rounded-xl border border-app-border bg-app-surface p-3.5">
+              <div className="text-xs font-medium text-app-muted">ASCII 8-bit Tetap</div>
+              <div className="mt-1 font-mono text-xl font-bold text-app-ink tabular-nums">
                 {huffman.asciiBits} bit
               </div>
-              <div className="text-[11px] text-slate-500 tabular-nums">
+              <div className="text-[11px] text-app-muted tabular-nums">
                 {huffman.clean.length} karakter × 8 bit
               </div>
             </div>
-            <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-3.5">
-              <div className="text-xs font-medium text-[#1D4ED8]">Hasil Huffman</div>
-              <div className="mt-1 font-mono text-xl font-bold text-[#1E3A5F] tabular-nums">
+            <div className="rounded-xl border border-app-brand/40 bg-app-elevated/70 p-3.5">
+              <div className="text-xs font-medium text-app-brand">Hasil Huffman</div>
+              <div className="mt-1 font-mono text-xl font-bold text-app-brand tabular-nums">
                 {huffman.huffmanBits} bit
               </div>
-              <div className="text-[11px] text-slate-600">Kode prefix-free optimal</div>
+              <div className="text-[11px] text-app-body">Kode prefix-free optimal</div>
             </div>
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
-              <div className="text-xs font-medium text-emerald-700">Penghematan Memori</div>
-              <div className="mt-1 font-mono text-xl font-bold text-emerald-800 tabular-nums">
+            <div className="rounded-xl border border-app-success-border bg-app-success-soft/70 p-3.5">
+              <div className="text-xs font-medium text-app-success">Penghematan Memori</div>
+              <div className="mt-1 font-mono text-xl font-bold text-app-success tabular-nums">
                 {huffman.savingsPct.toFixed(1)}%
               </div>
-              <div className="text-[11px] text-emerald-700 tabular-nums">
+              <div className="text-[11px] text-app-success tabular-nums">
                 Hemat {huffman.asciiBits - huffman.huffmanBits} bit
               </div>
             </div>
           </div>
 
           {/* SVG Huffman Tree */}
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-slate-50 p-3">
-            <div className="mb-1 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+          <div className="overflow-x-auto rounded-2xl border border-app-border bg-app-elevated p-3">
+            <div className="mb-1 flex items-center justify-between text-[11px] font-semibold text-app-muted">
               <span>Pohon Huffman (Cabang Kiri = 0, Cabang Kanan = 1)</span>
               <span>Simpul daun menampilkan karakter &amp; frekuensi</span>
             </div>
@@ -697,9 +697,9 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
 
           {/* Code Table & Encoded Bitstream */}
           <div className="grid gap-3 md:grid-cols-2">
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <div className="overflow-x-auto rounded-xl border border-app-border bg-app-surface">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
+                <thead className="border-b border-app-border bg-app-elevated text-app-body">
                   <tr>
                     <th className="px-3 py-2 font-semibold">Karakter</th>
                     <th className="px-3 py-2 font-semibold">Frekuensi</th>
@@ -712,12 +712,12 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
                     const code = huffman.codeMap.get(char) ?? '';
                     return (
                       <tr key={char}>
-                        <td className="px-3 py-2 font-bold text-slate-900">
+                        <td className="px-3 py-2 font-bold text-app-ink">
                           {char === ' ' ? '(spasi)' : `'${char}'`}
                         </td>
-                        <td className="px-3 py-2 text-slate-700">{freq}</td>
-                        <td className="px-3 py-2 font-bold text-[#1D4ED8]">{code}</td>
-                        <td className="px-3 py-2 text-slate-600">{freq * code.length} bit</td>
+                        <td className="px-3 py-2 text-app-body">{freq}</td>
+                        <td className="px-3 py-2 font-bold text-app-brand">{code}</td>
+                        <td className="px-3 py-2 text-app-body">{freq * code.length} bit</td>
                       </tr>
                     );
                   })}
@@ -725,7 +725,7 @@ export default function BstHuffmanSimulator({ onInteract }: BstHuffmanSimulatorP
               </table>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-900 p-4 text-slate-100">
+            <div className="rounded-xl border border-app-border bg-slate-900 p-4 text-slate-100">
               <div className="text-xs font-semibold text-slate-400">
                 Hasil Bitstream Terkompresi ({huffman.huffmanBits} bit)
               </div>

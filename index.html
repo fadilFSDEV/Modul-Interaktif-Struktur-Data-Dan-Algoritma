@@ -1,20 +1,28 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="midnight">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lab Informatika — Praktikum Struktur Data &amp; Algoritma Pemrograman</title>
     <meta
       name="description"
-      content="Portal praktikum interaktif Struktur Data dan Algoritma Pemrograman Java (Modul 1–6) dilengkapi materi terstruktur, simulator visual, Codelab, tantangan coding, dan evaluasi."
+      content="Portal praktikum interaktif Struktur Data dan Algoritma Pemrograman Java (12 Modul) dilengkapi materi lengkap, simulator visual, Codelab, tantangan proyek, dan evaluasi."
     />
     <meta property="og:title" content="Lab Informatika — Praktikum Struktur Data &amp; Algoritma Pemrograman" />
     <meta
       property="og:description"
-      content="Portal praktikum interaktif Struktur Data dan Algoritma Pemrograman Java (Modul 1–6) dilengkapi materi terstruktur, simulator visual, Codelab, tantangan coding, dan evaluasi."
+      content="Portal praktikum interaktif Struktur Data dan Algoritma Pemrograman Java (12 Modul) dilengkapi materi lengkap, simulator visual, Codelab, tantangan proyek, dan evaluasi."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      try {
+        var t = localStorage.getItem('umm_lab_ui_theme');
+        if (t === 'midnight' || t === 'forest' || t === 'sepia') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -22,7 +30,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-white text-[#111827] antialiased selection:bg-[#0F2942]/15 selection:text-[#0F2942]">
+  <body class="antialiased selection:bg-app-brand/25 selection:text-app-ink">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

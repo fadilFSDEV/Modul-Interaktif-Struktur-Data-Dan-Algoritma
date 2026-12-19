@@ -36,7 +36,6 @@ export interface CodelabExercise {
 export interface ChallengeRule {
   id: string;
   label: string;
-  /** Regex patterns (case-insensitive) — at least one must match the student's code */
   anyPatterns: string[];
 }
 
@@ -84,13 +83,20 @@ export interface LessonProsCons {
   cons: string[];
 }
 
+export interface LessonCallout {
+  title: string;
+  body: string;
+}
+
 export interface LessonSection {
   id: string;
   title: string;
   paragraphs: string[];
   analogy?: string;
+  callout?: LessonCallout;
   bullets?: string[];
   codeExample?: LessonCodeExample;
+  codeExamples?: LessonCodeExample[];
   table?: LessonTable;
   prosCons?: LessonProsCons;
 }
@@ -115,6 +121,7 @@ export interface ModuleDefinition {
   simulatorGuide: SimulatorGuide;
   lessonDeepDive: LessonSection[];
   codelab: CodelabExercise;
+  codelabs?: CodelabExercise[];
   challenge: CodingChallenge;
   quiz: QuizQuestion[];
 }

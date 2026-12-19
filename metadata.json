@@ -1,6 +1,0 @@
-{
-  "name": "Lab Interaktif Struktur Data",
-  "description": "Platform pembelajaran interaktif Struktur Data Java (Modul 1–6) dilengkapi simulator visual struktur data, latihan Codelab Java dengan pengecekan otomatis, dan kuis evaluasi berskala nilai.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
